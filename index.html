@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><link rel="canonical" href="https://thewatchfulgame.com/"><script src="assets/domain.ba520d36c73b067a26467bd94f69db402756c0e6e5134ecfa04d7289534e87b7.js" integrity="sha256-ulINNsc7BnomRnvZT2nbQCdWwOblE07PoE1yiVNOh7c="></script><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Watchful</title><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Crect%20width%3D%2248%22%20height%3D%2248%22%20rx%3D%2210%22%20fill%3D%22%23081929%22%2F%3E%3Cg%20stroke%3D%22%23ffdb91%22%20stroke-width%3D%222%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M24%203%2042%2013V35L24%2045%206%2035V13Z%20M15%2011H33L31%2017%2020%2029%2015%2037H33L29%2029%2017%2017Z%20M17%2016H31M18%2032H30%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+<style>
+:root{--gold:#f6d799;--jade:#8df4c8;--glass:#0b211ff2;--paper:#fff7df;--line:#dfca8a40;--muted:#b7c7bf;--panel:min(394px,96vw);font:15px 'Segoe UI',sans-serif;color:var(--paper);background:#061918}
+*{box-sizing:border-box}body{margin:0;overflow:hidden;user-select:none}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer;border:none;background:none;padding:0}button:hover{filter:brightness(1.23)}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--jade);outline-offset:3px}
+canvas{display:block;touch-action:none;cursor:crosshair}
+svg{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+#intro{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;background:radial-gradient(ellipse at 50% 109%,#28564b,#0b2424 48%,#071617);z-index:15;transition:opacity .4s;pointer-events:none}
+#intro .sigil{height:98px;color:var(--gold);animation:rise 2s infinite alternate}
+@keyframes rise{to{transform:translateY(-6px);filter:drop-shadow(0 0 9px #a7e0af88)}}
+#intro h1{font:normal 46px Georgia;letter-spacing:.02em}
+.micro,#intro p{font:600 11px/1.25 'Segoe UI',sans-serif;text-transform:uppercase;letter-spacing:.17em;color:var(--gold);margin:0}
+#hud{position:fixed;inset:0;pointer-events:none;z-index:3;transition:opacity .2s;background:linear-gradient(#00171288,transparent 20%,transparent 67%,#041816b8 100%)}
+.edit #hud{right:var(--panel)}.edit #hint{display:none}.hidehud #hud{opacity:0;visibility:hidden}
+header{position:absolute;top:23px;left:2.2vw;right:2.2vw;display:flex;align-items:center;gap:12px;text-shadow:0 1px 6px #10201f}
+header .sigil{width:49px;height:52px;color:var(--gold);filter:drop-shadow(0 1px 3px #001c10)}
+h1,h2{font:normal 25px Georgia,serif;letter-spacing:.007em;margin:0}
+header .micro{margin-top:4px;color:#faf5df;font-size:10px}
+header>div{margin-right:auto}#hud button,#hud a{pointer-events:auto}
+.nav{display:flex;align-items:center;justify-content:center;gap:11px;background:#0b2220e8;box-shadow:0 4px 16px #00150933;border:1px solid #ffe9af86;color:var(--gold);height:41px;padding:0 14px;border-radius:5px;font-weight:500;font-size:14px}
+#help{width:41px;font:normal 21px Georgia}
+kbd{display:inline-flex;min-width:20px;align-items:center;justify-content:center;padding:2px 5px;background:#1b294199;border:1px solid #e7e6bd66;border-radius:4px;color:#fff6dc;font:600 11px 'Segoe UI',sans-serif}
+#rack{position:absolute;bottom:23px;left:50%;transform:translateX(-50%);display:flex;justify-content:center;gap:9px}
+.slot{position:relative;width:115px;display:grid;justify-items:center;gap:9px;align-items:center;color:white;text-shadow:1px 1px 4px #000}
+.slot .glyph{position:relative;border:1px solid var(--line);outline:1px solid var(--tint);outline-offset:2px;border-radius:50%;padding:9px;background:radial-gradient(circle,#29413d 0%,#071715 80%);width:57px;height:57px;color:var(--tint);transition:transform .22s;box-shadow:0 5px 25px #071b19}
+.glyph svg{filter:drop-shadow(0 0 3px currentColor)}
+.slot.active .glyph,.slot:hover .glyph{transform:translateY(-5px);box-shadow:0 0 17px var(--tint);outline:2px solid var(--gold)}
+.slot b{font:500 13px 'Segoe UI',sans-serif;max-width:113px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slot.active b{color:var(--gold)}.slot kbd{position:absolute;right:-9px;top:-4px;background:#0a211e}
+.cd{display:none;position:absolute;inset:0;background:#001d19cf;border-radius:50%;color:#fff;font:500 19px/55px 'Segoe UI';text-align:center}
+#reticle{position:absolute;left:50%;top:49%;transform:translate(-50%,-50%);width:9px;height:9px;border:1px solid #fff;box-shadow:0 0 4px #10231c;border-radius:50%;opacity:.83}
+#readout,#stats{position:absolute;bottom:27px;font-size:13px;line-height:1.8;text-shadow:0 1px 5px #000}
+#readout{left:2.3vw}#stats{right:2.3vw;text-align:right}
+#stance{font:normal 22px Georgia}#metric{color:#f6fff3;font-weight:500}
+#report{position:absolute;top:15%;left:50%;transform:translateX(-50%);text-align:center;padding:9px 18px;background:linear-gradient(90deg,transparent,#0a201ee6 10%,#0a201ee6 90%,transparent);min-width:260px;font-size:14px;letter-spacing:.025em;opacity:0;transition:opacity .24s}
+.portrait #report{top:6%}#report.visible{opacity:1}
+#hint{position:absolute;bottom:99px;left:2.3vw;display:grid;grid-template-columns:auto auto;gap:7px 13px;align-items:center;white-space:nowrap;font-size:12px;transition:opacity .35s;border-radius:5px;background:#061d1bb8;padding:7px 14px}
+#hint span{display:flex;align-items:center;gap:5px}
+.portrait #reticle,.portrait #targetText,.portrait #hint{display:none}.portrait:not(.edit) #rack{opacity:0;pointer-events:none}.portrait:not(.edit) #rack button{pointer-events:none}#targetText{position:absolute;inset:0}
+.tag[hidden]{display:none!important}.tag{position:absolute;color:var(--paper);transform:translate(-50%,-100%);width:62px;display:grid;justify-items:center;gap:5px;filter:drop-shadow(0 1px 2px #0c1513)}
+.tag .hp{width:48px;height:4px;padding:1px;background:#132e28bb;display:block}.tag .hp i{height:100%;background:#ffd891;display:block}
+.tag .fx{font-size:10px;color:#fff;font-weight:650;white-space:nowrap;border-radius:4px;background:#0b2220de;padding:2px 6px}.tag.active .hp{width:64px}.tag.active .hp i{background:var(--jade)}
+.tag .fx:empty{display:none}
+#editor{position:fixed;right:0;top:0;bottom:0;width:var(--panel);background:linear-gradient(145deg,#193a34,#0c2624 28%,#0a1a1b);border-left:1px solid #b4ad6d80;box-shadow:-14px 0 36px #001e1826;z-index:4;display:none;flex-direction:column}
+.edit #editor{display:flex}
+.panelHead{padding:23px 24px 13px}.row{display:flex;align-items:center;gap:9px}.row>*:first-child{margin-right:auto}.close{font:22px Georgia;color:var(--gold);width:28px;height:28px}
+.panelHead h2{font-size:27px}.panelHead .micro{margin-bottom:7px;color:#9bd5b6}
+#slots{display:flex;gap:5px;margin:16px 0 2px}
+#slots button{flex:1;font:500 14px Georgia;border:1px solid var(--line);border-radius:4px;background:#071d1a;padding:9px 0;color:#adc2b9}
+#slots .active,.choice .active{border-color:var(--gold);color:var(--gold);background:#394335}
+.scroll{overflow-y:auto;scrollbar-width:thin;scrollbar-color:#6b7965 transparent;padding:0 24px 16px;flex:1}
+label,legend{display:block;font-size:12px;color:var(--muted);font-weight:500;letter-spacing:.035em;margin:10px 0 5px}
+input[type=text],select{border:1px solid #bfd6a738;background:#091d1c;border-radius:4px;padding:8px 10px;width:100%;font-size:15px}
+fieldset{padding:0;border:none;margin:9px 0}
+.choice{display:flex;gap:6px}.choice button{flex:1;border:1px solid #bad2ba40;background:#0b201f;padding:8px 2px;border-radius:4px;font-size:13px}
+.choice button.active{background:#314938;color:var(--gold);border-color:#efce8d}
+.pair{display:flex;gap:10px}.pair div{flex:1}
+#description{font-size:13px;line-height:1.53;color:#d0dfd3;min-height:38px;margin:11px 0 13px;padding:5px 0 5px 11px;border-left:2px solid var(--jade)}
+hr{border:0;border-top:1px solid var(--line);margin:13px 0 8px}
+.slider{display:flex;align-items:center;gap:13px;height:32px}.slider label{width:70px;margin:0}.slider input{flex:1;min-width:0;accent-color:var(--jade);height:4px;cursor:pointer}.slider output{width:47px;font-size:13px;text-align:right;font-variant-numeric:tabular-nums}
+#palette{display:flex;gap:15px;align-items:center;margin-top:10px}#palette button{width:22px;height:22px;border-radius:50%;background:var(--c)}#palette .active{outline:1px solid #fff;outline-offset:4px}
+#palette input{border:0;background:transparent;cursor:pointer;width:36px}
+.panelFoot{border-top:1px solid var(--line);padding:14px 24px 17px}
+.buttons{display:flex;gap:8px}.primary,.secondary{border-radius:4px;padding:11px;font-weight:600;text-align:center;font-size:14px}
+.primary{flex:1;color:#10241f;background:linear-gradient(#fae3b5,#d9b477)}.secondary{background:#143933;color:var(--jade);border:1px solid #88cbae7a;flex:1}
+#status{font-size:12px;line-height:1.4;color:var(--jade);min-height:18px;margin-bottom:8px}
+.tools{display:flex;justify-content:space-between;margin-top:12px;gap:4px}.tools button{font-size:12px;color:#c5d6c9}
+dialog{background:#101b31;color:var(--paper);padding:24px 30px;border:1px solid #ceae6e8c;width:min(450px,93vw);border-radius:9px}
+dialog::backdrop{background:#01141090;backdrop-filter:blur(4px)}
+dl{margin:22px 0;display:grid;grid-template-columns:1fr 1.5fr;gap:11px;font-size:14px}dt{color:var(--gold)}dd{margin:0}dialog p{color:#c1d9d3;font-size:14px;line-height:1.55}
+@media(max-width:1160px){.edit #stats,.edit #readout,.edit #hint,.edit header{display:none}.edit .slot{width:82px}.edit .slot b{max-width:85px;font-size:11px}}
+@media(max-width:850px){#stats,#readout,#hint{display:none}.slot{width:88px}header h1{font-size:19px}#hint{gap:7px;font-size:11px}.slot b{max-width:90px}.slot .glyph{width:48px;height:48px}}
+@media(max-height:760px){.panelHead{padding-top:14px}.panelHead h2{font-size:24px}#slots{margin-top:8px}.panelFoot{padding-top:10px}.slider{height:29px}#description{font-size:12px;margin:9px 0}}
+
+:root{--glass:#0a172cf5;--gold:#ffe2a8;--jade:#81e9ed;--muted:#b4c5d6;--paper:#fffffc}
+#hud{background:linear-gradient(180deg,rgba(6,15,34,.48),transparent 19%,transparent 76%,rgba(3,9,24,.67))}header{gap:12px;top:24px}
+#intro{background:radial-gradient(ellipse at 52% 110%,#193f63,#0d1c34 53%,#080e19)}
+#intro h1{font:500 24px 'Segoe UI',sans-serif;letter-spacing:.36em;margin:25px 0 16px 8px}
+header .sigil{width:39px;height:50px}header h1{margin-top:3px;font-size:26px}header .micro{font-size:10px;color:var(--gold);margin:0}
+.nav{font-size:13px;border-radius:2px;background:#061023a8;border:1px solid #eed3a354;color:#fff6e2;box-shadow:none;height:36px}
+kbd{background:#07132383;border:1px solid #ffe7b566;border-radius:3px;color:#fff1cc}
+#reticle{display:none}#readout{right:2.1vw;left:auto;text-align:right;font-size:12px;line-height:1.6}
+#identity{position:absolute;bottom:26px;left:2.1vw;display:grid;gap:6px;text-align:left}
+#identity button{display:flex;align-items:center;gap:10px;text-shadow:0 2px 6px #000}
+#identity button:hover,#identity button:focus-visible{color:var(--jade)}
+#portrait{font:23px Georgia}#outfit{color:var(--gold);font-size:11px;text-transform:uppercase;letter-spacing:.19em}
+#identity kbd{opacity:.86;font-size:10px}#stance{font-size:19px}
+#hint{place-items:center;background:none;left:50%;bottom:25px;transform:translateX(-50%);gap:8px;grid-template-columns:1fr;padding:0;text-shadow:0 1px 4px #000,0 2px 7px #000}
+#route{font:18px Georgia;color:#fff6da}#hint span+span{font-size:12px}
+#bearing{position:absolute;top:30px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:7px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;text-shadow:0 1px 4px #000,0 2px 9px #080e1d;font-weight:600}
+#needle{height:21px;width:21px;color:var(--gold);filter:drop-shadow(0 1px 4px #172847)}
+#stats{bottom:95px}#stats,#rack{display:none}.practice:not(.portrait) #rack,.edit #rack{display:flex}.practice:not(.portrait) #stats,.edit #stats{display:block}.practice #hint,.edit #hint,.portrait #bearing,.edit #bearing{display:none}
+#places{display:grid;gap:3px}#atlas{max-height:88vh;overflow-y:auto}#atlas #places button{padding:10px 7px}#atlas em{margin-top:2px}#bearing{background:linear-gradient(90deg,transparent,#06112a85 20%,#06112a85 80%,transparent);padding:4px 17px}#places button{display:flex;align-items:center;gap:20px;text-align:left;padding:13px 8px;border-bottom:1px solid #d5c09544}
+#places button:enabled:hover{background:#21365b}#places button:disabled{opacity:.52;cursor:default}
+#places span{font:19px Georgia}#places em{display:block;font:11px 'Segoe UI';color:#b7cedc;margin-top:4px}
+#places small{font-size:10px;color:var(--gold);text-transform:uppercase;letter-spacing:.12em}#places small:last-child{margin-left:auto}
+#report{background:linear-gradient(90deg,transparent,#0d192ef2 20%,#0d192ef2 80%,transparent)}
+@media (max-width:1000px){#bearing{top:90px}#identity{bottom:21px}.practice #identity,.edit #identity{display:none}}
+@media (max-width:660px){header h1{font-size:18px}.nav{padding:6px;gap:4px;font-size:11px}.nav kbd{display:none}header{gap:5px;top:15px}header .sigil{width:25px}#bearing{top:70px}#portrait{font-size:17px}}
+
+/* Device labels follow the last active input. Both layouts are in Controls. */
+.padOnly,.padMode .keysOnly,#hint .padOnly,.padMode #hint .keysOnly{display:none}
+.padMode .padOnly{display:inline}
+.padMode #hint .padOnly{display:flex}
+.padMode #help{width:auto;font:500 13px 'Segoe UI',sans-serif}
+.padMode kbd,[data-pad]{font-family:'Segoe UI','Segoe UI Symbol',sans-serif}
+.padMode #identity kbd{letter-spacing:0;font-size:12px}
+.padMode #rack kbd{font-size:13px;top:-9px;right:-21px;letter-spacing:.03em;background:#0b1b36}
+.padMode #rack{gap:15px}
+.padMode .slot kbd .keysOnly{display:none}
+#guide{width:min(665px,95vw);max-height:92vh;overflow:auto;scrollbar-width:thin}
+#guide p,#atlas p{margin:11px 0}
+#guide #guideRoute{font-size:13px;color:#c1d2e2}
+@media(max-height:790px){#guideRoute{display:none}}
+#padStatus{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px}
+#padStatus::before{content:'';flex:none;width:7px;height:7px;background:#758295;border-radius:50%}
+#padStatus.ready{color:var(--jade)}#padStatus.ready::before{background:var(--jade);box-shadow:0 0 9px #69cce4aa}
+#resolution{display:flex;align-items:center;gap:10px;width:100%;border:1px solid #91bacc45;border-radius:5px;background:#0a1426;padding:8px 10px;color:var(--paper);font-size:13px}
+#sfx{display:flex;align-items:center;gap:10px;background:#0a1426;border:1px solid #91bacc45;border-radius:5px;margin-top:7px;padding:5px 10px}
+#sfx .slider{flex:1;min-width:0;height:29px}
+#sfx label{width:auto;color:var(--paper);font-size:13px;letter-spacing:0}
+#sfx input{height:18px;accent-color:var(--gold)}
+#sfx output{width:38px;color:#bed1e1}
+#sfxMute{padding:5px 10px;border-radius:4px;background:#192c44;color:var(--gold);min-width:72px;font-size:13px}
+#sfxMute[aria-pressed=true],#sfxMute:hover{background:var(--gold);color:#112139}
+#skyCycle,#graphics{display:flex;align-items:center;gap:10px;width:100%;margin-top:7px;padding:7px 10px;background:#0a1426;border:1px solid #91bacc45;border-radius:5px;color:var(--paper);font-size:13px}
+#skyCycle span:first-child,#graphics span:first-child{margin-right:auto}
+#skyMode,#profileName{min-width:84px;background:#192c44;color:var(--gold);padding:4px 6px;border-radius:4px}
+#skyCycle:hover #skyMode,#graphics:hover #profileName{background:var(--gold);color:#112139}
+#bufferSize{font-variant-numeric:tabular-nums;color:#bed1e1;margin-right:auto}
+#resolution .modes{display:flex;background:#13233a;border-radius:4px;padding:2px}
+.modes span{padding:4px 10px;color:#afc2d9;font-weight:600;font-size:12px;border-radius:3px}
+#resolution[aria-pressed=false] .modes span:first-child,#resolution[aria-pressed=true] .modes span:last-child{color:#112139;background:var(--gold)}
+@media(max-width:510px){#resolution{gap:4px;flex-wrap:wrap}#resolution kbd,#graphics kbd{display:none}#graphics{gap:4px}#bufferSize{font-size:12px}.modes span{padding:4px 6px}}
+#bindings{border-collapse:collapse;width:100%;margin:13px 0 16px;font-size:13px}
+#bindings th{text-align:left;text-transform:uppercase;letter-spacing:.1em;color:var(--gold);font-size:10px;padding:6px 0}
+#bindings td{padding:5px 5px 5px 0;border-top:1px solid #9faeb628}
+#bindings td+td{color:#b8cadb}
+#bindings td:nth-child(2),.padMode #bindings td:nth-child(3){color:var(--jade)}
+.padMode #bindings td:nth-child(2){color:#b8cadb}
+#editor .padOnly,#atlas .padOnly,#guide .padOnly{font-size:12px;color:var(--gold);line-height:1.55}
+.padMode #editor .padOnly,.padMode #atlas .padOnly,.padMode #guide .padOnly{display:block;margin:8px 0 5px}
+.padMode .padFocus{outline:2px solid var(--jade)!important;outline-offset:2px;scroll-margin:10px}
+.padMode #places .padFocus{background:#203658}
+.padMode #slots button.padFocus,.padMode #forms button.padFocus{background:#275058}
+.padMode #editor .slider.padFocus{border-radius:2px}
+.padMode #palette button.padFocus{outline-offset:5px}
+.padMode #guide #done.padFocus{border-radius:5px}
+@media(max-width:1120px){.padMode #bearing{top:75px}}
+@media(max-width:740px){#bindings{font-size:11px}#guide{padding:14px}.padMode #help{padding:0 7px}.padMode header{gap:5px}.padMode header h1{font-size:17px}}
+@media(max-height:690px){#bindings td{padding:3px 4px 3px 0}#guide{padding-top:13px;padding-bottom:14px}}
+#party{width:min(1040px,96vw);max-height:94vh;padding:0;border-color:#a88d5c88;background:#0b1425;box-shadow:0 20px 80px #020714ab}
+#party .row{padding:18px 25px;border-bottom:1px solid #a8bfe329}
+#party h2{font-size:26px}#party .micro{font-size:11px}
+#partyBody{display:grid;grid-template-columns:1fr 1fr}
+#animalInfo{padding:25px;display:flex;flex-direction:column;background:radial-gradient(ellipse at 50% 43%,#3c536c,#19283f 51%,#0d192d 84%);min-width:0}
+#animalArt{display:block;width:100%;height:min(35vh,321px);object-fit:contain;filter:drop-shadow(0 16px 10px #02071e99)}
+#animalName{font:36px Georgia;margin:6px 0;color:#fff2d7}
+#animalType{font-size:13px;color:#a6efec;letter-spacing:.06em}
+#partyNote{font-size:13px;color:#d0d8e7;line-height:1.4;margin:auto 0 15px}
+#party .buttons button{flex:1}#party kbd{margin-right:4px}
+#pack{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;padding:17px;max-height:min(78vh,623px);align-content:start;overflow:auto;scrollbar-width:thin}
+#pack button{border-radius:5px;font-size:12px;border:1px solid #bac9dd29;background:linear-gradient(#223049,#101b2d);padding-bottom:7px;min-width:0;color:#e0e8f5}
+#pack button[aria-pressed=true]{background:#34425b;border-color:#ffd68f;color:#ffe7ad;box-shadow:inset 0 0 13px #f8b64b29}
+#pack img{display:block;width:100%;height:clamp(47px,9.2vh,80px);object-fit:contain;margin-bottom:3px}
+#packStatus{font-size:12px;color:#bee7ed;text-shadow:1px 2px 4px #000}#packStatus:empty{display:none}
+#party .padOnly{font-size:12px;color:var(--gold)}.padMode #party .padOnly{display:inline}
+#party .secondary,#party .primary{font-size:14px;padding:11px 5px}
+@media(max-width:1260px){#bearing{top:76px}}
+@media(max-width:892px){#pack{grid-template-columns:repeat(4,minmax(0,1fr));padding:9px}#animalInfo{padding:15px}#pack button{font-size:11px}#party .buttons{flex-wrap:wrap}#party .buttons button{min-width:95px}#party .buttons kbd{display:none}}
+@media(max-width:745px){#partyBody{display:block}#pack{max-height:30vh;grid-template-columns:repeat(4,minmax(0,1fr))}#animalArt{height:23vh}#pack img{height:65px}#animalName{font-size:25px}header .nav kbd,header .sigil,header .micro{display:none}header .nav{padding:4px;font-size:11px}header h1{font-size:17px}}
+#floors{width:min(410px,94vw);background:linear-gradient(150deg,#162d4a,#091728);padding:25px;color:#fff2d7;border:1px solid #be9a67;border-radius:10px;box-shadow:0 24px 80px #040c18bc}
+#floors h2{font:normal 31px Georgia;margin:6px 0 14px}#liftSide{font:600 11px 'Segoe UI';text-transform:uppercase;letter-spacing:.25em;color:#eac189}
+#floors [data-level]{display:flex;width:100%;padding:14px 10px;gap:13px;background:transparent;color:#fff3de;border:1px solid transparent;border-top-color:#e7c88540;align-items:center;text-align:left;border-radius:3px}
+#floors [data-level] b{font:normal 24px Georgia;color:#f3d190;padding-inline:4px}
+#floors [data-level] span{font:19px Georgia;flex:1}
+#floors [data-level] small{display:block;font:12px 'Segoe UI';color:#b1cde3;margin-top:4px}
+#floors [data-level] i{color:#a1f2fa;font:600 13px 'Segoe UI'}
+#floors [data-level]:disabled{opacity:.52;cursor:default}
+body:not(.padMode) #floors [data-level]:enabled:is(:focus-visible,:hover),.padMode #floors [data-level].padFocus{background:#26496a;border-color:#dcb980;outline:none}
+#floors p{font-size:13px;color:#c9dfed;margin:13px 0 0}
+.railRide :is(#outfit,#companions,#placesOpen,#open,#targetText,#rack,#stats,#hint,#bearing,#reticle,#packStatus){display:none!important}
+#passage{--signal:#82eee0;position:absolute;top:19px;left:50%;transform:translateX(-50%);width:min(364px,88vw);border-radius:5px;padding:11px 16px 14px;color:white;background:linear-gradient(108deg,#061b30f7,#061429de);box-shadow:0 3px 15px #07172338;border:1px solid #baddeb4a;overflow:hidden;text-shadow:0 1px 3px #06162c}
+#passage.sun{--signal:#ffc476}
+#lineName{display:block;font:600 10px 'Segoe UI',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--signal);margin-bottom:4px}
+#lineStop{font:19px Georgia,serif}
+#lineSpeed{float:right;font-size:12px;color:#dcecff;margin-top:5px;font-variant-numeric:tabular-nums}
+#lineProgress{position:absolute;height:3px;inset:auto 0 0;background:var(--signal);transform-origin:left;box-shadow:0 0 7px var(--signal)}
+.railRide #interact{bottom:4%}
+.railRide #report{top:max(104px,15%)}
+@media(max-width:910px){.railRide #report{top:156px}}
+@media(max-width:910px){.railRide #passage{top:78px}.railRide #interact{bottom:65px}}
+@media(max-width:510px){.railRide #interact{white-space:normal;min-width:76%}#lineStop{font-size:16px}}
+</style><style>
+:is(#interact,#alternate){display:flex;align-items:center;gap:11px;position:absolute;bottom:7.6%;left:50%;translate:-50% 0;
+  padding:9px 15px 9px 10px;border:1px solid #eac68780;background:linear-gradient(105deg,#10223aed,#091323e8);
+  border-radius:5px;box-shadow:0 5px 18px #080d1a55;color:#ffedc3;font:600 14px 'Segoe UI',sans-serif;white-space:nowrap}
+#alternate[hidden],.edit #alternate,#interact[hidden],.edit #interact,.inTitan #outfit,.inTitan #companions,.inTitan #placesOpen,.inTitan #open,.inTitan #targetText,.inTitan #rack,.inTitan #stats,.inTitan #hint{display:none!important}
+#alternate{bottom:calc(7.6% + 50px);background:#0e292cfa;border-color:#9de2d983;color:#cfeddf}
+#alternate kbd,#interact kbd{font-size:14px;border-color:#e7c78893;padding:4px 8px;margin:0}
+#alternate:hover,#interact:hover{background:#192f4a;border-color:#ffdb90}
+#interact small:empty{display:none}#interact small{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#99dfde}
+.practice #interact{bottom:118px}
+.inTitan #interact{bottom:4%}
+body:has(#interact:not([hidden])) #hint{display:none}
+@media(max-width:780px){#interact,.inTitan #interact{bottom:104px}#alternate{bottom:154px}}
+#intro.invisible,#tuning.invisible{opacity:0}
+#setupInfo{margin-top:26px;max-width:min(415px,90vw);text-align:center;color:#d9e6f5;font:15px/1.5 'Segoe UI',sans-serif;text-wrap:balance}
+#setupInfo::before{content:"";display:block;margin:0 auto 19px;width:110px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+#setupInfo strong,#tuning strong{font:normal 19px/1.3 Georgia,serif;display:block;color:var(--paper);margin-bottom:5px}
+#devNotice{display:block;margin-top:16px;color:var(--gold);font-weight:600}
+#tuning{position:absolute;left:2.2vw;top:96px;max-width:min(334px,94vw);padding:12px 18px;border-left:2px solid var(--gold);background:linear-gradient(102deg,#081529f5,#0b1b32db);box-shadow:0 4px 20px #030c1926;color:#daeaff;font:14px/1.45 'Segoe UI',sans-serif;transition:opacity .45s;text-wrap:pretty}
+#tuning strong{font-size:17px;color:#ffe3a9}
+.edit #tuning,.portrait #tuning,.railRide #tuning,.inTitan #tuning{display:none}
+@media(max-width:800px){#tuning{top:104px;max-width:min(320px,94vw);font-size:13px}#report.visible~#tuning{display:none}}
+@media(max-height:450px){#intro .sigil{height:50px}#intro h1,#setupInfo{margin-top:10px}#setupInfo::before{display:none}#tuning{top:80px;padding:6px 12px}}
+@media(prefers-reduced-motion:reduce){#intro .sigil{animation:none}#intro,#tuning{transition:none}}
+#fieldLabel{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);padding:11px 24px 13px;text-align:center;color:#fff7dd;background:linear-gradient(100deg,#0b2624ed,#0a1d23ed);border-block:1px solid #c59b5f;box-shadow:0 3px 14px #071a1b40;max-width:min(96vw,460px);width:max-content}
+#fieldLabel span{font-size:11px;font-weight:600;letter-spacing:.12em;color:#ffd797;text-transform:uppercase}
+#fieldLabel strong{display:block;font:20px Georgia,serif;margin:3px 0}
+#fieldLabel i{font:italic 14px Georgia,serif;color:#c4ecd8}
+#fieldLabel:not([hidden])~#hint,.edit #fieldLabel,.practice #fieldLabel,.inTitan #fieldLabel,.railRide #fieldLabel,body:has(#interact:not([hidden])) #fieldLabel{display:none}
+@media(max-width:750px){#fieldLabel{bottom:92px}}
+#touchHud{display:none;position:absolute;inset:0}
+.touchMode #touchHud{display:block}
+body:has(dialog[open]) #touchHud,.edit #touchHud{display:none!important}
+#moveStick{position:absolute;left:max(18px,env(safe-area-inset-left));bottom:max(18px,env(safe-area-inset-bottom));width:128px;height:128px;border-radius:50%;pointer-events:auto;touch-action:none;background:radial-gradient(circle,#13233acc 0%,#06102366 72%);border:1px solid #eed3a354}
+#moveKnob{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:#192c44f2;border:1px solid #ffe2a8aa;box-shadow:0 4px 14px #0008}
+#moveStick.held{background:#0a1426e6}
+#moveStick.boost #moveKnob{background:#ffe2a8;border-color:#fff6e2}
+#touchActions{position:absolute;right:max(16px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));display:grid;grid-template-areas:'down up' 'jump run';gap:12px 14px}
+#touchActions button{pointer-events:auto;touch-action:none;width:68px;height:68px;border-radius:50%;border:1px solid #eed3a354;background:#061023e6;color:#fff6e2;font:600 10px/1.15 'Segoe UI',sans-serif;letter-spacing:.06em;text-transform:uppercase}
+#touchDown{grid-area:down}#touchUp{grid-area:up}#touchJump{grid-area:jump}#touchRun{grid-area:run}
+.touchMode:not(.touchAir) #touchDown,.touchMode:not(.touchAir) #touchUp{display:none}
+#touchActions button.held,#touchRun[aria-pressed=true]{background:#ffe2a8;color:#112139;border-color:#ffe2a8}
+.touchMode #identity,.touchMode #readout{bottom:162px}
+.touchMode #hint{display:none}
+.touchMode #bearing{top:74px}
+#touchHelp{display:none;margin:8px 0 4px;color:#c1d9d3;font-size:14px;line-height:1.5}
+.touchMode #touchHelp{display:block}
+</style><!-- The Watchful static export v1 -->
+<style>#intro .webRetry{pointer-events:auto;color:var(--gold);font-size:14px;margin-top:18px;animation:revealRetry 0s 18s both}@keyframes revealRetry{from{visibility:hidden}to{visibility:visible}}</style>
+</head><body>
+<svg style="display:none"><symbol id="seal" viewBox="0 0 60 60">
+<circle cx="30" cy="30" r="24"/><circle cx="30" cy="30" r="20" stroke-width=".7"/>
+<path d="M30 1v10m0 38v10M1 30h10m38 0h10M18 14h24M18 46h24M21 14c0 16 18 15 18 32M39 14c0 16-18 15-18 32M24 21h12M24 42l6-7 6 7z"/>
+<path d="M7 46Q0 42 3 28q5 5 4 18M53 46q7-4 4-18-5 5-4 18" fill="currentColor"/></symbol></svg>
+<div id="intro"><svg class="sigil"><use href="#seal"/></svg><h1>THE WATCHFUL</h1><p id="progress">Preparing the islands</p><a class="webRetry" href="./">Reload if loading stalls</a>
+<div id="setupInfo" role="status"><strong>Adjusting graphics for your device</strong>Frame rate may start low and some textures may take a moment to appear.<span id="devNotice">This game is in development.</span></div></div>
+<div id="hud">
+<div id="passage" hidden><span id="lineName"></span><span id="lineSpeed"></span><span id="lineStop"></span><div id="lineProgress"></div></div>
+<header><svg class="sigil" viewBox="0 0 52 62"><path stroke-width="1" d="M26 2L50 16V46L26 60 2 46V16Z M26 7L46 19V44L26 55 6 44V19Z"/><path d="M16 16C16 28 36 35 36 46 M36 16C36 28 16 35 16 46 M20 22H32 M20 40H32 M17 45H35 M17 17H35"/><circle cx="26" cy="31" r="3" fill="currentColor"/></svg>
+<div><p class="micro">T H E &nbsp; W A T C H F U L</p><h1 id="zone">The Celestial Gate</h1></div>
+<button class="nav" id="companions"><kbd id="packKey">V</kbd>Companions</button>
+<button class="nav" id="placesOpen"><kbd id="mapKey">M</kbd>World map</button>
+<button class="nav" id="open"><kbd id="bookKey">B</kbd>Abilities</button>
+<button class="nav" id="help" aria-label="Controls">?</button></header>
+<div id="targetText"></div><div id="reticle"></div><div id="report"></div>
+<div id="tuning" role="status" hidden><strong>Adjusting graphics for your device</strong>Frame rate may vary while textures load. You can start exploring now.</div>
+<button id="alternate" hidden><kbd class="keysOnly">J</kbd><kbd class="padOnly"><span data-pad="rb"></span> + <span data-pad="east"></span></kbd><span id="altVerb"></span></button>
+<button id="interact" hidden><kbd class="keysOnly">G</kbd><kbd class="padOnly" data-pad="east"></kbd><span id="verb"></span><small id="rideType"></small></button>
+<div id="fieldLabel" role="status" hidden><span></span><strong></strong><i></i></div>
+<div id="hint"><span id="route">Follow the central avenue through the arch</span><span class="keysOnly"><kbd>WASD</kbd> Move &nbsp; <kbd>F</kbd> Jump &nbsp; <kbd>Shift</kbd> Boost &nbsp; Drag to look</span>
+<span class="padOnly"><kbd>LS</kbd> Move &nbsp; <kbd>RS</kbd> Look &nbsp; <kbd data-pad="south"></kbd> Jump &nbsp; <kbd data-pad="rb"></kbd> Boost &nbsp; <kbd data-pad="triggers"></kbd> Rise / descend</span></div>
+<div id="identity"><button id="portrait" title="Portrait (P)"><span id="heroTitle">Kaden Wells</span> <kbd id="portraitKey">P</kbd></button><span id="packStatus"></span><button id="outfit" title="Switch outfit (O)"><span id="outfitName">Resistance</span> <kbd id="skinKey">O</kbd></button></div>
+<div id="bearing"><svg id="needle" viewBox="0 0 30 30"><path fill="currentColor" stroke="none" d="M15 1L23 23L15 18L7 23Z"/></svg><span id="range"></span></div>
+<div id="readout"><div id="stance">On foot</div><div id="metric">0 m altitude</div></div>
+<div id="rack"></div>
+<div id="stats"><p class="micro">Last cast</p><div id="result">Choose a spell below</div></div>
+<div id="touchHud" aria-hidden="true">
+<div id="moveStick" role="application" aria-label="Move"><div id="moveKnob"></div></div>
+<div id="touchActions">
+<button type="button" id="touchDown" aria-label="Descend"><span>Down</span></button>
+<button type="button" id="touchUp" aria-label="Rise"><span>Up</span></button>
+<button type="button" id="touchJump" aria-label="Jump"><span>Jump</span></button>
+<button type="button" id="touchRun" aria-label="Auto-run" aria-pressed="false"><span>Auto-run</span></button>
+</div></div>
+</div>
+<aside id="editor" aria-label="Spell workshop">
+<div class="panelHead"><div class="row"><div><p class="micro">Spell workshop</p><h2>Shape an ability</h2></div><button id="close" class="close" title="Close workshop">×</button></div><div id="slots"></div><span class="padOnly">↑ ↓ Choose &nbsp; ← → Adjust &nbsp; <b data-pad="south"></b> Apply &nbsp; <b data-pad="east"></b> Back</span></div>
+<div class="scroll">
+<label for="spellName">Name</label><input id="spellName" type="text" maxlength="24" autocomplete="off">
+<fieldset><legend>Cast style</legend><div class="choice" id="forms"><button data-form="field">Field</button><button data-form="bolt">Bolt</button><button data-form="nova">Nova</button></div></fieldset>
+<div class="pair"><div><label for="time">Chronomancy</label><select id="time"><option value="freeze">Freeze</option><option value="slow">Slow</option><option value="rewind">Rewind</option><option value="echo">Echo</option><option value="none">None</option></select></div>
+<div><label for="earth">Geomancy</label><select id="earth"><option value="roots">Roots</option><option value="spire">Stone spires</option><option value="bloom">Bloom</option><option value="none">None</option></select></div></div>
+<div id="description"></div>
+<div class="slider"><label for="radius">Radius</label><input id="radius" type="range" min="1.5" max="7" step=".5"><output></output></div>
+<div class="slider"><label for="duration">Duration</label><input id="duration" type="range" min=".7" max="6" step=".1"><output></output></div>
+<div class="slider"><label for="power">Power</label><input id="power" type="range" min="5" max="100" step="5"><output></output></div>
+<div class="slider"><label for="cooldown">Cooldown</label><input id="cooldown" type="range" min=".5" max="9" step=".5"><output></output></div>
+<hr><label>Spell color</label><div id="palette"></div>
+</div>
+<div class="panelFoot"><div id="status" role="status">Test your changes before saving.</div><div class="buttons"><button class="secondary" id="trial">Test cast</button><button class="primary" id="save">Save to 1</button></div>
+<div class="tools"><button id="restore">Restore preset</button><button id="export">Export book</button><button id="import">Import book</button><input id="upload" type="file" accept=".json,application/json" hidden></div>
+</div></aside>
+<dialog id="party" aria-labelledby="partyTitle">
+<div class="row"><h2 id="partyTitle">Companions</h2><span class="padOnly">D-pad to browse &nbsp; · &nbsp; <b data-pad="east"></b> Back</span><span id="animalNumber" class="micro"></span><button id="leavePack" aria-label="Close" class="close">×</button></div>
+<div id="partyBody"><section id="animalInfo"><div id="animalType"></div><div id="animalName"></div>
+<img id="animalArt" alt="">
+<p id="partyNote" role="status"></p>
+<div class="buttons"><button class="primary" id="bring"><span class="padOnly" data-pad="south"></span> Follow</button><button class="secondary" id="possess"><span class="padOnly" data-pad="north"></span> Play as</button><button id="alone" class="secondary"><span class="padOnly" data-pad="west"></span> Kaden solo</button></div>
+</section><div id="pack"></div></div></dialog>
+<dialog id="floors" aria-labelledby="floorTitle">
+<div class="row"><span id="liftSide"></span><button id="closeFloors" class="close" aria-label="Close elevator">×</button></div>
+<h2 id="floorTitle">Choose a floor</h2>
+<button data-level="2"><b>03</b><span>Sky Gardens<small>Rooftop terrace and Crown Gallery</small></span><i></i></button>
+<button data-level="1"><b>02</b><span>Great Halls<small>Solar Court, Amethyst Court and fountain</small></span><i></i></button>
+<button data-level="0"><b>01</b><span>Lantern Café<small>Waterfront and Star Gallery</small></span><i></i></button>
+<p class="keysOnly">Choose 1, 2 or 3 &nbsp; · &nbsp; Esc to close</p>
+<p class="padOnly">↑ ↓ Select &nbsp; <b data-pad="south"></b> Ride &nbsp; <b data-pad="east"></b> Back</p>
+</dialog>
+<dialog id="atlas"><div class="row"><h2>World map</h2><button id="closeMap" class="close" aria-label="Close world map">×</button></div>
+<p id="legend">Board at the Gate (20–21), both Zord docks (11–12), Saffron Boulevard (22) or inside the pyramid (24).</p><span class="padOnly">↑ ↓ Choose &nbsp; <b data-pad="south"></b> Travel &nbsp; <b data-pad="east"></b> Back</span><div id="places"></div></dialog>
+<dialog id="guide"><div class="row"><h2>Controls</h2><button class="close" id="done" aria-label="Close">×</button></div>
+<p id="padStatus" role="status">Press a controller button to connect.</p>
+<button type="button" id="resolution" aria-label="4K rendering" aria-describedby="bufferSize" aria-pressed="false" title="Switch between the graphics preset’s render size and 2160p">
+<span>Render resolution</span><span id="bufferSize" aria-live="polite" title="Actual render size and percentage of this window’s native resolution"></span><kbd class="keysOnly">K</kbd>
+<span class="modes"><span id="baseSize">Auto</span><span>4K</span></span></button>
+<div id="sfx"><div class="slider"><label for="sfxLevel">Sound effects</label><input type="range" id="sfxLevel" min="0" max="100" step="5" value="55"><output for="sfxLevel" id="sfxValue">55%</output></div>
+<button type="button" id="sfxMute" aria-label="Mute sound effects" aria-pressed="false">Mute</button></div>
+<button id="skyCycle" type="button" title="Cycle through Auto, Noon, Sunset, Midnight and Dawn"><span>Time of day</span><kbd class="keysOnly">Y</kbd><span id="skyMode" aria-live="polite">Auto</span><span aria-hidden="true">›</span></button>
+<button id="graphics" type="button" title="Auto starts at native resolution, raises the picture to 4K when the device can hold it, and adjusts as you play. Full keeps maximum detail. K toggles 4K."><span>Graphics</span><kbd class="keysOnly">L</kbd><span id="profileName" aria-live="polite">Auto</span><span aria-hidden="true">›</span></button>
+<p id="touchHelp">Drag the left stick to move and the world to look. Pinch to zoom. Pull the stick back to stop auto-run. Down and Up appear while flying.</p>
+<p id="guideRoute">Take Tideway from map 20 or Sunfall from 21. Board with G, ○ or B. Use it again to request the next stop. P or a right stick click switches views.<br>Both stop at the Zord platforms at map destinations 11 and 12. Board from a lit pad, walk to a chair and sit to pilot. Land and stand up, then step away from the chairs to exit. Press the same button to cancel the exit or reboard within 15 seconds.</p>
+<table id="bindings"><thead><tr><th>Action</th><th>Keyboard</th><th>Controller</th></tr></thead><tbody>
+<tr><td>Move and look</td><td>WASD · Drag</td><td>Left · Right stick</td></tr>
+<tr><td>Auto-run · Cancel</td><td>X · S or move back</td><td>Pull the left stick back</td></tr>
+<tr><td>Run or boost</td><td>Hold Shift</td><td>Hold <b data-pad="rb"></b></td></tr>
+<tr><td>Jump · Double jump · Fly</td><td>F × 1 / 2 / 3</td><td><b data-pad="south"></b> × 1 / 2 / 3</td></tr>
+<tr><td>Land during flight</td><td>F</td><td data-pad="south"></td></tr>
+<tr><td>Call elevator · Choose floor</td><td>G, then 1–3</td><td><span data-pad="east"></span> then <span data-pad="south"></span></td></tr>
+<tr><td>Mount · Board · Sit · Stand · Exit</td><td>G</td><td data-pad="east"></td></tr>
+<tr><td>Companions</td><td>V</td><td>Left stick click</td></tr>
+<tr><td>Rise · Descend</td><td>Space · C</td><td data-pad="triggers"></td></tr>
+<tr><td>Zoom</td><td>Wheel</td><td>D-pad ↑ ↓</td></tr>
+<tr><td>Cast 1 to 4</td><td>1 2 3 4</td><td data-pad="cast"></td></tr>
+<tr><td>Spell workshop</td><td>B</td><td data-pad="west"></td></tr>
+<tr><td>World map</td><td>M</td><td>D-pad → or <span data-pad="map"></span></td></tr>
+<tr><td>Change outfit</td><td>O</td><td data-pad="north"></td></tr>
+<tr><td>Mount instead at a Zord pad</td><td>J</td><td><span data-pad="rb"></span> + <span data-pad="east"></span></td></tr>
+<tr><td>Portrait · Bridge / chase view</td><td>P</td><td data-pad="rs"></td></tr>
+<tr><td>Hide display</td><td>H</td><td>D-pad ←</td></tr>
+<tr><td>Pause targets · Reset</td><td>T · R</td><td>Buttons below</td></tr>
+<tr><td>Controls · Back</td><td>? · Esc</td><td data-pad="menu"></td></tr>
+</tbody></table>
+<span class="padOnly">↑ ↓ Choose &nbsp; ← → Volume &nbsp; <b data-pad="south"></b> Select &nbsp; <b data-pad="east"></b> Back</span>
+<div class="buttons"><button id="pause" class="secondary">Pause targets</button><button id="restart" class="primary">Return to entrance</button></div></dialog>
+
+<script type="application/json" id="portraits">["assets/portrait.fc251c450cbcfd006b897a576c7147765afea8eebeebe8765a85e1fdc93babd7.png","assets/portrait.ea73a47ef8820d320a06e0099f02bf222528dad7688cb198810719b5f5be7ce6.png","assets/portrait.3583ba87dafaccf3e503584093d191deb6812218d11ab9657bed989d3ab10cd3.png","assets/portrait.cf00a7d5e19bc82e9845e31eeaa279596a0cd181f52d0d1f1fdcf271c19edf99.png","assets/portrait.a78b854b6ef28a032e385831a59d35dae0b908935cb54f5fe58c2514611f5072.png","assets/portrait.7796f34a82b023d1e495e088af63716f7bc0635ddd2f694f9a8270fae5c99a78.png","assets/portrait.90ab3a89976cc854817eb478ea2549eed83e2e8f901f43b0e62cf16d59f27b16.png","assets/portrait.fd90d8acbeb680387d1afd29ba4365e1eb971b3cedbe82a4e564ca556eda1aa2.png","assets/portrait.2ba9961e2c605410eba70fcf153155642841415b1366a4f6046d2ecd6b93545a.png","assets/portrait.7a497b56ff4a0edab62c8ce5b030a7eae84fde1e0bb799dd9e5183f5f2338eae.png","assets/portrait.6ba99c87dc41afe3736bcc2d317d5f36578cf3956eb5e8d35e383b8498b595c9.png","assets/portrait.43953cbfea326a7f1d1e25256b3cff12f513a3388812d5f836dbeb774d535c74.png","assets/portrait.8f11aa689f27cbd14cca32356c4b6e11688ddbe624885038a20fcb7e25ba541c.png","assets/portrait.1098ead3e9b5732fc1b1068617bc64a9250832ffa2449b99a29a9bad5cfab50d.png","assets/portrait.35b357caff34203515653eefa290bd971d7f4132f749774dfcc6f74781c8a8eb.png","assets/portrait.690d3f3f7f4b411009671afa46b66b19da439255010f9238938847a6b5e48c2f.png","assets/portrait.1f5caf83a9db3272bbeaba0173cd3d8542c4cc8dbeb3128267684b005728eb1f.png","assets/portrait.a17e331197dc2a1eceff8eed6988cc3bacd500bd2f3bd516dece5175948bd93a.png","assets/portrait.615ecfcd1654f796c4dd2eab280122d7751b2bced349923202b65800d2cd5adf.png","assets/portrait.0d7e2b099c2c58f35cbb5547a6ff2550611b4bea2c6c0b3761d6b3811e8c79d2.png","assets/portrait.203b75a13b3802c1c653495fd9918a0a9943159f2708efb431f42f43d11a23ae.png","assets/portrait.4f462cfe287c0c5b559a9982b28deb3a3ef84514a6d1f2a227c50f70ae9fbd9c.png","assets/portrait.49073f963a1e5d5869d5bb223219b7176277e4f35053f95ec9700f77ed48a538.png"]</script>
+<!-- Three.js
+The MIT License
+
+Copyright © 2010-2024 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+ -->
+<script type="application/json" id="hero">[{"src":"assets/kaden.25f778dcdd781f8b418f9dc200d1070070e14c0286ce1779ecf4953b0e087a0c.bin","size":4194304,"integrity":"sha256-Jfd43N14H4tBj53CANEHAHDhTAKGzhd57PSVOw4Iegw="},{"src":"assets/kaden.45f3f077695a3ec683b0a44f7099c822e6f79bc49d0f03b19077063fa58a6815.bin","size":4194304,"integrity":"sha256-RfPwd2laPsaDsKRPcJnIIub3m8SdDwOxkHcGP6WKaBU="},{"src":"assets/kaden.e37f0c7967ceb83982ed59683070e98f46f24ffd991ab5bf534e9118eef144df.bin","size":4194304,"integrity":"sha256-438MeWfOuDmC7VloMHDpj0byT/2ZGrW/U06RGO7xRN8="},{"src":"assets/kaden.2faa58bdbe37f1503ee86f104463d7765d2276576f90fe1fcdcd08c6d58c01d8.bin","size":4194304,"integrity":"sha256-L6pYvb438VA+6G8QRGPXdl0idldvkP4fzc0IxtWMAdg="},{"src":"assets/kaden.60fb895b54335f3fcecc2dc4b6fe6f88b40033de1c8f49637a833414e2be132b.bin","size":4194304,"integrity":"sha256-YPuJW1QzXz/OzC3Etv5viLQAM94cj0ljeoM0FOK+Eys="},{"src":"assets/kaden.78388530af27f58d824314c587fa68f2786c59720f2d226d23784cd0aae661c3.bin","size":55641,"integrity":"sha256-eDiFMK8n9Y2CQxTFh/po8nhsWXIPLSJtI3hM0KrmYcM="}]</script>
+
+<script defer src="assets/game.24b5b486caab370acebac774fc23ce7c40ec01ff9aaa520b6c51ef64d43f16b8.js" integrity="sha256-JLW0hsqrNwrOusd0/CPOfEDsAf+aqlILbFHvZNQ/Frg="></script>
+</body></html>
