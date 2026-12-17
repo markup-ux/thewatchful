@@ -6,7 +6,7 @@
 button,select,input{font:inherit;color:inherit}button{cursor:pointer;border:none;background:none;padding:0}button:hover{filter:brightness(1.23)}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--jade);outline-offset:3px}
 canvas{display:block;touch-action:none;cursor:crosshair}
 svg{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
-#intro{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;background:radial-gradient(ellipse at 50% 109%,#28564b,#0b2424 48%,#071617);z-index:15;transition:opacity .4s;pointer-events:none}
+#intro{position:fixed;inset:0;display:grid;place-content:start center;justify-items:center;overflow:auto;padding:7vh 18px 40px;background:radial-gradient(ellipse at 50% 109%,#28564b,#0b2424 48%,#071617);z-index:15;transition:opacity .4s}
 #intro .sigil{height:98px;color:var(--gold);animation:rise 2s infinite alternate}
 @keyframes rise{to{transform:translateY(-6px);filter:drop-shadow(0 0 9px #a7e0af88)}}
 #intro h1{font:normal 46px Georgia;letter-spacing:.02em}
@@ -224,6 +224,16 @@ body:has(#interact:not([hidden])) #hint{display:none}
 @media(max-width:800px){#tuning{top:104px;max-width:min(320px,94vw);font-size:13px}#report.visible~#tuning{display:none}}
 @media(max-height:450px){#intro .sigil{height:50px}#intro h1,#setupInfo{margin-top:10px}#setupInfo::before{display:none}#tuning{top:80px;padding:6px 12px}}
 @media(prefers-reduced-motion:reduce){#intro .sigil{animation:none}#intro,#tuning{transition:none}}
+.sheet{max-width:38rem;margin-top:28px;text-align:center;user-select:text}
+.sheet h2{margin:22px 0 8px;font:600 12px 'Segoe UI',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.sheet p,#intro .sheet p{font:15px/1.55 'Segoe UI',sans-serif;text-transform:none;letter-spacing:0;font-weight:400;color:#d7c7a4;margin:8px auto}
+.sheet a{color:var(--gold);font-weight:650}
+.sheet form{margin:14px 0 4px}
+.sheet .give,.sheet .copy-zelle{border:1px solid var(--gold);border-radius:4px;color:var(--gold);background:transparent;padding:8px 14px;font-weight:650;cursor:pointer}
+.sheet .address{color:var(--paper);font-weight:600}
+.sheet .fine{font-size:13px}
+#support{width:min(560px,94vw);max-height:88vh;overflow:auto}
+#support .sheet{margin-top:8px}
 #fieldLabel{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);padding:11px 24px 13px;text-align:center;color:#fff7dd;background:linear-gradient(100deg,#0b2624ed,#0a1d23ed);border-block:1px solid #c59b5f;box-shadow:0 3px 14px #071a1b40;max-width:min(96vw,460px);width:max-content}
 #fieldLabel span{font-size:11px;font-weight:600;letter-spacing:.12em;color:#ffd797;text-transform:uppercase}
 #fieldLabel strong{display:block;font:20px Georgia,serif;margin:3px 0}
@@ -255,7 +265,23 @@ body:has(dialog[open]) #touchHud,.edit #touchHud{display:none!important}
 <path d="M30 1v10m0 38v10M1 30h10m38 0h10M18 14h24M18 46h24M21 14c0 16 18 15 18 32M39 14c0 16-18 15-18 32M24 21h12M24 42l6-7 6 7z"/>
 <path d="M7 46Q0 42 3 28q5 5 4 18M53 46q7-4 4-18-5 5-4 18" fill="currentColor"/></symbol></svg>
 <div id="intro"><svg class="sigil"><use href="#seal"/></svg><h1>THE WATCHFUL</h1><p id="progress">Preparing the islands</p><a class="webRetry" href="./">Reload if loading stalls</a>
-<div id="setupInfo" role="status"><strong>Adjusting graphics for your device</strong>Frame rate may start low and some textures may take a moment to appear.<span id="devNotice">This game is in development.</span></div></div>
+<div id="setupInfo" role="status"><strong>Adjusting graphics for your device</strong>Frame rate may start low and some textures may take a moment to appear.<span id="devNotice">This game is in development.</span></div>
+<section class="sheet" aria-label="Support and biography">
+<h2>Support development</h2>
+<p>The game is free to play. A donation helps the work continue.</p>
+<form action="https://www.paypal.com/donate" method="post" target="_blank">
+<input type="hidden" name="business" value="mrwilson27@gmail.com">
+<input type="hidden" name="currency_code" value="USD">
+<input type="hidden" name="item_name" value="The Watchful">
+<button class="give" type="submit">Card or PayPal</button>
+</form>
+<p class="address">Zelle <span>mrwilson27@gmail.com</span> <button type="button" class="copy-zelle">Copy</button></p>
+<p class="fine">A debit or credit card is taken on the PayPal page. Zelle sends from a bank account to the address above and does not take a card.</p>
+<p class="fine zelle-note" role="status"></p>
+<h2>Mark Ryan Wilson</h2>
+<p>He is building The Watchful. From Chicago he publishes <a href="https://leaders.vote/">Leaders.vote</a>, the books <a href="https://www.amazon.com/Grind-Was-Never-Game-Artificial/dp/B0GQPW198K">The Grind Was Never the Game</a> and <a href="https://www.amazon.com/Pattern-Tribe-MMORPGs-Filtered-Cognition/dp/B0FFMD7CGB">The Pattern Tribe</a>, and the <a href="https://www.tankhealslay.com/">Tank Heal Slay</a> brand, and releases music as Maginary.</p>
+<p class="contact"><a href="mailto:markup.ux@gmail.com">markup.ux@gmail.com</a> · <a href="https://github.com/markup-ux">GitHub</a></p>
+</section></div>
 <div id="hud">
 <div id="passage" hidden><span id="lineName"></span><span id="lineSpeed"></span><span id="lineStop"></span><div id="lineProgress"></div></div>
 <header><svg class="sigil" viewBox="0 0 52 62"><path stroke-width="1" d="M26 2L50 16V46L26 60 2 46V16Z M26 7L46 19V44L26 55 6 44V19Z"/><path d="M16 16C16 28 36 35 36 46 M36 16C36 28 16 35 16 46 M20 22H32 M20 40H32 M17 45H35 M17 17H35"/><circle cx="26" cy="31" r="3" fill="currentColor"/></svg>
@@ -263,6 +289,7 @@ body:has(dialog[open]) #touchHud,.edit #touchHud{display:none!important}
 <button class="nav" id="companions"><kbd id="packKey">V</kbd>Companions</button>
 <button class="nav" id="placesOpen"><kbd id="mapKey">M</kbd>World map</button>
 <button class="nav" id="open"><kbd id="bookKey">B</kbd>Abilities</button>
+<button class="nav" id="supportOpen">Support</button>
 <button class="nav" id="help" aria-label="Controls">?</button></header>
 <div id="targetText"></div><div id="reticle"></div><div id="report"></div>
 <div id="tuning" role="status" hidden><strong>Adjusting graphics for your device</strong>Frame rate may vary while detail settles. You can start exploring now.</div>
@@ -355,6 +382,23 @@ body:has(dialog[open]) #touchHud,.edit #touchHud{display:none!important}
 </tbody></table>
 <span class="padOnly">↑ ↓ Choose &nbsp; ← → Volume &nbsp; <b data-pad="south"></b> Select &nbsp; <b data-pad="east"></b> Back</span>
 <div class="buttons"><button id="pause" class="secondary">Pause targets</button><button id="restart" class="primary">Return to entrance</button></div></dialog>
+<dialog id="support" aria-labelledby="supportTitle"><div class="row"><h2 id="supportTitle">Support</h2><button class="close" id="closeSupport" aria-label="Close">×</button></div>
+<section class="sheet">
+<h2>Support development</h2>
+<p>The game is free to play. A donation helps the work continue.</p>
+<form action="https://www.paypal.com/donate" method="post" target="_blank">
+<input type="hidden" name="business" value="mrwilson27@gmail.com">
+<input type="hidden" name="currency_code" value="USD">
+<input type="hidden" name="item_name" value="The Watchful">
+<button class="give" type="submit">Card or PayPal</button>
+</form>
+<p class="address">Zelle <span>mrwilson27@gmail.com</span> <button type="button" class="copy-zelle">Copy</button></p>
+<p class="fine">A debit or credit card is taken on the PayPal page. Zelle sends from a bank account to the address above and does not take a card.</p>
+<p class="fine zelle-note" role="status"></p>
+<h2>Mark Ryan Wilson</h2>
+<p>He is building The Watchful. From Chicago he publishes <a href="https://leaders.vote/">Leaders.vote</a>, the books <a href="https://www.amazon.com/Grind-Was-Never-Game-Artificial/dp/B0GQPW198K">The Grind Was Never the Game</a> and <a href="https://www.amazon.com/Pattern-Tribe-MMORPGs-Filtered-Cognition/dp/B0FFMD7CGB">The Pattern Tribe</a>, and the <a href="https://www.tankhealslay.com/">Tank Heal Slay</a> brand, and releases music as Maginary.</p>
+<p class="contact"><a href="mailto:markup.ux@gmail.com">markup.ux@gmail.com</a> · <a href="https://github.com/markup-ux">GitHub</a></p>
+</section></dialog>
 
 <script type="application/json" id="portraits">["assets/portrait.fc251c450cbcfd006b897a576c7147765afea8eebeebe8765a85e1fdc93babd7.png","assets/portrait.ea73a47ef8820d320a06e0099f02bf222528dad7688cb198810719b5f5be7ce6.png","assets/portrait.3583ba87dafaccf3e503584093d191deb6812218d11ab9657bed989d3ab10cd3.png","assets/portrait.cf00a7d5e19bc82e9845e31eeaa279596a0cd181f52d0d1f1fdcf271c19edf99.png","assets/portrait.a78b854b6ef28a032e385831a59d35dae0b908935cb54f5fe58c2514611f5072.png","assets/portrait.7796f34a82b023d1e495e088af63716f7bc0635ddd2f694f9a8270fae5c99a78.png","assets/portrait.90ab3a89976cc854817eb478ea2549eed83e2e8f901f43b0e62cf16d59f27b16.png","assets/portrait.fd90d8acbeb680387d1afd29ba4365e1eb971b3cedbe82a4e564ca556eda1aa2.png","assets/portrait.2ba9961e2c605410eba70fcf153155642841415b1366a4f6046d2ecd6b93545a.png","assets/portrait.7a497b56ff4a0edab62c8ce5b030a7eae84fde1e0bb799dd9e5183f5f2338eae.png","assets/portrait.6ba99c87dc41afe3736bcc2d317d5f36578cf3956eb5e8d35e383b8498b595c9.png","assets/portrait.43953cbfea326a7f1d1e25256b3cff12f513a3388812d5f836dbeb774d535c74.png","assets/portrait.8f11aa689f27cbd14cca32356c4b6e11688ddbe624885038a20fcb7e25ba541c.png","assets/portrait.1098ead3e9b5732fc1b1068617bc64a9250832ffa2449b99a29a9bad5cfab50d.png","assets/portrait.35b357caff34203515653eefa290bd971d7f4132f749774dfcc6f74781c8a8eb.png","assets/portrait.690d3f3f7f4b411009671afa46b66b19da439255010f9238938847a6b5e48c2f.png","assets/portrait.1f5caf83a9db3272bbeaba0173cd3d8542c4cc8dbeb3128267684b005728eb1f.png","assets/portrait.a17e331197dc2a1eceff8eed6988cc3bacd500bd2f3bd516dece5175948bd93a.png","assets/portrait.615ecfcd1654f796c4dd2eab280122d7751b2bced349923202b65800d2cd5adf.png","assets/portrait.0d7e2b099c2c58f35cbb5547a6ff2550611b4bea2c6c0b3761d6b3811e8c79d2.png","assets/portrait.203b75a13b3802c1c653495fd9918a0a9943159f2708efb431f42f43d11a23ae.png","assets/portrait.4f462cfe287c0c5b559a9982b28deb3a3ef84514a6d1f2a227c50f70ae9fbd9c.png","assets/portrait.49073f963a1e5d5869d5bb223219b7176277e4f35053f95ec9700f77ed48a538.png"]</script>
 <!-- Three.js
@@ -382,5 +426,5 @@ THE SOFTWARE.
  -->
 <script type="application/json" id="hero">[{"src":"assets/kaden.acf9bde29c8429f75ba39f812c9747a0df25f103b49cb0f9c0130674c9ecf0d5.bin","size":4194304,"integrity":"sha256-rPm94pyEKfdbo5+BLJdHoN8l8QO0nLD5wBMGdMns8NU="},{"src":"assets/kaden.3bdc6caa731bb62b13cae61674ffabae8a7c3903f3b6bd840d21e84124c217aa.bin","size":4194304,"integrity":"sha256-O9xsqnMbtisTyuYWdP+rrop8OQPztr2EDSHoQSTCF6o="},{"src":"assets/kaden.9d5afa4c558a717ea7eeed214e97766e812d8b974e2dd59bbd87d4d60093e20b.bin","size":4194304,"integrity":"sha256-nVr6TFWKcX6n7u0hTpd2boEti5dOLdWbvYfU1gCT4gs="},{"src":"assets/kaden.d9d3f195adaeaea11e4139fdfb391a85ce6e7cccf800f6ae7b4297e6940a9c2d.bin","size":4194304,"integrity":"sha256-2dPxla2urqEeQTn9+zkahc5ufMz4APaue0KX5pQKnC0="},{"src":"assets/kaden.78836a03e58f85f7cac6145edd174936f127b7b1ba288cf0205a09b7c47ca53a.bin","size":4194304,"integrity":"sha256-eINqA+WPhffKxhRe3RdJNvEnt7G6KIzwIFoJt8R8pTo="},{"src":"assets/kaden.64a021c614ac723c9214019c8a34cfd012cf7e925929333c048f33a35c4c18b2.bin","size":322788,"integrity":"sha256-ZKAhxhSscjySFAGcijTP0BLPfpJZKTM8BI8zo1xMGLI="}]</script>
 
-<script defer src="assets/game.788d21726893b413215a7bad4424c918c70834a380c14f21b7321e602f7645d4.js" integrity="sha256-eI0hcmiTtBMhWnutRCTJGMcINKOAwU8htzIeYC92RdQ="></script>
+<script defer src="assets/game.4fe82210e0a97aafc1547c1cb51862a21e1cc25d97ab507b6ac758612bf53287.js" integrity="sha256-T+giEOCpeq/BVHwctRhioh4cwl2Xq1B7asdYYSv1Moc="></script>
 </body></html>
