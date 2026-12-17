@@ -210,6 +210,13 @@ body:has(#interact:not([hidden])) #hint{display:none}
 #setupInfo::before{content:"";display:block;margin:0 auto 19px;width:110px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
 #setupInfo strong,#tuning strong{font:normal 19px/1.3 Georgia,serif;display:block;color:var(--paper);margin-bottom:5px}
 #devNotice{display:block;margin-top:16px;color:var(--gold);font-weight:600}
+#textures{position:absolute;left:50%;bottom:86px;translate:-50% 0;width:min(380px,88vw);pointer-events:none;text-align:center;color:#ffe3b0;font:600 11px/1 'Segoe UI',sans-serif;letter-spacing:.16em;text-transform:uppercase;text-shadow:0 1px 4px #000}
+#textureTrack{margin-top:8px;height:5px;border-radius:3px;background:#0c1828;border:1px solid #e7c78866;overflow:hidden;box-shadow:0 2px 10px #030c1944}
+#textureFill{height:100%;width:100%;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,#8a6230,#f6d799);box-shadow:0 0 8px #f6d79999;transition:transform .18s linear}
+#textures.done{color:#d7ffe8}
+#textures.done #textureFill{background:linear-gradient(90deg,#1f8f78,#b6ffe4);box-shadow:0 0 8px #b6ffe499}
+.touchMode #textures{bottom:196px}
+.edit #textures{display:none}
 #tuning{position:absolute;left:2.2vw;top:96px;max-width:min(334px,94vw);padding:12px 18px;border-left:2px solid var(--gold);background:linear-gradient(102deg,#081529f5,#0b1b32db);box-shadow:0 4px 20px #030c1926;color:#daeaff;font:14px/1.45 'Segoe UI',sans-serif;transition:opacity .45s;text-wrap:pretty}
 #tuning strong{font-size:17px;color:#ffe3a9}
 .edit #tuning,.portrait #tuning,.railRide #tuning,.inTitan #tuning{display:none}
@@ -257,7 +264,8 @@ body:has(dialog[open]) #touchHud,.edit #touchHud{display:none!important}
 <button class="nav" id="open"><kbd id="bookKey">B</kbd>Abilities</button>
 <button class="nav" id="help" aria-label="Controls">?</button></header>
 <div id="targetText"></div><div id="reticle"></div><div id="report"></div>
-<div id="tuning" role="status" hidden><strong>Adjusting graphics for your device</strong>Frame rate may vary while textures load. You can start exploring now.</div>
+<div id="tuning" role="status" hidden><strong>Adjusting graphics for your device</strong>Frame rate may vary while detail settles. You can start exploring now.</div>
+<div id="textures" role="status" hidden><span id="textureLabel">Textures loading</span><div id="textureTrack" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-labelledby="textureLabel"><div id="textureFill"></div></div></div>
 <button id="alternate" hidden><kbd class="keysOnly">J</kbd><kbd class="padOnly"><span data-pad="rb"></span> + <span data-pad="east"></span></kbd><span id="altVerb"></span></button>
 <button id="interact" hidden><kbd class="keysOnly">G</kbd><kbd class="padOnly" data-pad="east"></kbd><span id="verb"></span><small id="rideType"></small></button>
 <div id="fieldLabel" role="status" hidden><span></span><strong></strong><i></i></div>
@@ -373,5 +381,5 @@ THE SOFTWARE.
  -->
 <script type="application/json" id="hero">[{"src":"assets/kaden.25f778dcdd781f8b418f9dc200d1070070e14c0286ce1779ecf4953b0e087a0c.bin","size":4194304,"integrity":"sha256-Jfd43N14H4tBj53CANEHAHDhTAKGzhd57PSVOw4Iegw="},{"src":"assets/kaden.45f3f077695a3ec683b0a44f7099c822e6f79bc49d0f03b19077063fa58a6815.bin","size":4194304,"integrity":"sha256-RfPwd2laPsaDsKRPcJnIIub3m8SdDwOxkHcGP6WKaBU="},{"src":"assets/kaden.e37f0c7967ceb83982ed59683070e98f46f24ffd991ab5bf534e9118eef144df.bin","size":4194304,"integrity":"sha256-438MeWfOuDmC7VloMHDpj0byT/2ZGrW/U06RGO7xRN8="},{"src":"assets/kaden.2faa58bdbe37f1503ee86f104463d7765d2276576f90fe1fcdcd08c6d58c01d8.bin","size":4194304,"integrity":"sha256-L6pYvb438VA+6G8QRGPXdl0idldvkP4fzc0IxtWMAdg="},{"src":"assets/kaden.60fb895b54335f3fcecc2dc4b6fe6f88b40033de1c8f49637a833414e2be132b.bin","size":4194304,"integrity":"sha256-YPuJW1QzXz/OzC3Etv5viLQAM94cj0ljeoM0FOK+Eys="},{"src":"assets/kaden.78388530af27f58d824314c587fa68f2786c59720f2d226d23784cd0aae661c3.bin","size":55641,"integrity":"sha256-eDiFMK8n9Y2CQxTFh/po8nhsWXIPLSJtI3hM0KrmYcM="}]</script>
 
-<script defer src="assets/game.d9b60524482d2fc2eec23ff70c3b4a1101bca27d8173a2d260f5bfb238624013.js" integrity="sha256-2bYFJEgtL8Luwj/3DDtKEQG8on2Bc6LSYPW/sjhiQBM="></script>
+<script defer src="assets/game.4991ba66990ebf49d6581506882c741e823ad09f21cf6079410e8e1b29bb016b.js" integrity="sha256-SZG6ZpkOv0nWWBUGiCx0HoI60J8hz2B5QQ6OGym7AWs="></script>
 </body></html>
