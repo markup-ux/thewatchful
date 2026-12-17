@@ -4,7 +4,7 @@
 :root{--gold:#f6d799;--jade:#8df4c8;--glass:#0b211ff2;--paper:#fff7df;--line:#dfca8a40;--muted:#b7c7bf;--panel:min(394px,96vw);font:15px 'Segoe UI',sans-serif;color:var(--paper);background:#061918}
 *{box-sizing:border-box}body{margin:0;overflow:hidden;user-select:none}
 button,select,input{font:inherit;color:inherit}button{cursor:pointer;border:none;background:none;padding:0}button:hover{filter:brightness(1.23)}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--jade);outline-offset:3px}
-canvas{display:block;touch-action:none;cursor:crosshair}
+canvas{position:fixed;left:0;top:0;z-index:0;display:block;touch-action:none;cursor:crosshair}
 svg{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
 #intro{position:fixed;inset:0;display:grid;place-content:start center;justify-items:center;overflow:auto;padding:7vh 18px 40px;background:radial-gradient(ellipse at 50% 109%,#28564b,#0b2424 48%,#071617);z-index:15;transition:opacity .4s}
 #intro .sigil{height:98px;color:var(--gold);animation:rise 2s infinite alternate}
@@ -365,7 +365,7 @@ body:has(dialog[open]) #touchHud,.edit #touchHud{display:none!important}
 <div id="sfx"><div class="slider"><label for="sfxLevel">Sound effects</label><input type="range" id="sfxLevel" min="0" max="100" step="5" value="55"><output for="sfxLevel" id="sfxValue">55%</output></div>
 <button type="button" id="sfxMute" aria-label="Mute sound effects" aria-pressed="false">Mute</button></div>
 <button id="skyCycle" type="button" title="Cycle through Auto, Noon, Sunset, Midnight and Dawn"><span>Time of day</span><kbd class="keysOnly">Y</kbd><span id="skyMode" aria-live="polite">Auto</span><span aria-hidden="true">›</span></button>
-<button id="graphics" type="button" title="4K is the default render size. Auto adjusts detail as you play. Full keeps maximum detail. K toggles 4K."><span>Graphics</span><kbd class="keysOnly">L</kbd><span id="profileName" aria-live="polite">Auto</span><span aria-hidden="true">›</span></button>
+<button id="graphics" type="button" title="Auto matches this computer and only steps down if frames still slip. L cycles Quiet, Balanced, Full, and Auto."><span>Graphics</span><kbd class="keysOnly">L</kbd><span id="profileName" aria-live="polite">Auto</span><span aria-hidden="true">›</span></button>
 <p id="touchHelp">Drag the left stick to move and the world to look. Pinch to zoom. Pull the stick back to stop auto-run. Down and Up appear while flying.</p>
 <p id="guideRoute">Take Tideway from map 20 or Sunfall from 21. Board with G, ○ or B. Use it again to request the next stop. P or a right stick click switches views.<br>Both stop at the Zord platforms at map destinations 11 and 12. Board from a lit pad, walk to a chair and sit to pilot. Land and stand up, then step away from the chairs to exit. Press the same button to cancel the exit or reboard within 15 seconds.</p>
 <table id="bindings"><thead><tr><th>Action</th><th>Keyboard</th><th>Controller</th></tr></thead><tbody>
@@ -443,5 +443,5 @@ THE SOFTWARE.
  -->
 <script type="application/json" id="hero">[{"src":"assets/kaden.ffb2f41df520cdafd54acbb25ac9e4d38d31e9aec8687b1827840ba0440ae216.bin","size":4194304,"integrity":"sha256-/7L0HfUgza/VSsuyWsnk040x6a7IaHsYJ4QLoEQK4hY="},{"src":"assets/kaden.f8fde39fcef5fbf0628aca71b486152aaee36e4db8ebfb3603bba61b2dd56b92.bin","size":4194304,"integrity":"sha256-+P3jn871+/BiispxtIYVKq7jbk246/s2A7umGy3Va5I="},{"src":"assets/kaden.6ec9dc531a64b797cc8ea55c50b2607aea3677e580338c379d8bd0fa8d33a4d2.bin","size":4194304,"integrity":"sha256-bsncUxpkt5fMjqVcULJgeuo2d+WAM4w3nYvQ+o0zpNI="},{"src":"assets/kaden.54ae58cf9f707f9b8b86cf43a796df1d1fd8a97f3efdf82b7d3b7d69742c2d7c.bin","size":4194304,"integrity":"sha256-VK5Yz59wf5uLhs9Dp5bfHR/YqX8+/fgrfTt9aXQsLXw="},{"src":"assets/kaden.0aaeb0ebdedb0370ce41984db68c8b45a428510f575b155220201c684690e88c.bin","size":4194304,"integrity":"sha256-Cq6w697bA3DOQZhNtoyLRaQoUQ9XWxVSICAcaEaQ6Iw="},{"src":"assets/kaden.4ad8a4717b75abf0eedade5915828e2961ea5aed9ad061aab34e6233427fe76b.bin","size":315891,"integrity":"sha256-StikcXt1q/Du2t5ZFYKOKWHqWu2a0GGqs05iM0J/52s="}]</script>
 
-<script defer src="assets/game.1fa50cf7b7273c591bcf0f5318bd7a1955a8067231ff201db25356efecfaf68e.js" integrity="sha256-H6UM97cnPFkbzw9TGL16GVWoBnIx/yAdslNW7+z69o4="></script>
+<script defer src="assets/game.87c0860a59112fae758fde94c69337532e6cc61f8fd5019183a4f50d2695dfec.js" integrity="sha256-h8CGClkRL651j96UxpM3Uy5sxh+P1QGRg6T1DSaV3+w="></script>
 </body></html>
