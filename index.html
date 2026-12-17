@@ -228,7 +228,8 @@ body:has(#interact:not([hidden])) #hint{display:none}
 .sheet h2{margin:22px 0 8px;font:600 12px 'Segoe UI',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
 .sheet p,#intro .sheet p{font:15px/1.55 'Segoe UI',sans-serif;text-transform:none;letter-spacing:0;font-weight:400;color:#d7c7a4;margin:8px auto}
 .sheet a{color:var(--gold);font-weight:650}
-.sheet form{margin:14px 0 4px}
+.sheet .ways{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:14px 0 4px}
+.sheet .ways form{margin:0}
 .sheet .give,.sheet .copy-zelle{border:1px solid var(--gold);border-radius:4px;color:var(--gold);background:transparent;padding:8px 14px;font-weight:650;cursor:pointer}
 .sheet .address{color:var(--paper);font-weight:600}
 .sheet .fine{font-size:13px}
@@ -268,19 +269,27 @@ body:has(dialog[open]) #touchHud,.edit #touchHud{display:none!important}
 <div id="setupInfo" role="status"><strong>Adjusting graphics for your device</strong>Frame rate may start low and some textures may take a moment to appear.<span id="devNotice">This game is in development.</span></div>
 <section class="sheet" aria-label="Support and biography">
 <h2>Support development</h2>
-<p>The game is free to play. A donation helps the work continue.</p>
+<p>This game is free. A gift pays for the time to keep building it.</p>
+<div class="ways">
 <form action="https://www.paypal.com/donate" method="post" target="_blank">
 <input type="hidden" name="business" value="mrwilson27@gmail.com">
 <input type="hidden" name="currency_code" value="USD">
 <input type="hidden" name="item_name" value="The Watchful">
 <button class="give" type="submit">Card or PayPal</button>
 </form>
+<form action="https://www.paypal.com/donate" method="post" target="_blank">
+<input type="hidden" name="business" value="mrwilson27@gmail.com">
+<input type="hidden" name="currency_code" value="USD">
+<input type="hidden" name="item_name" value="The Watchful, anonymous">
+<button class="give" type="submit">Give anonymously</button>
+</form>
+</div>
 <p class="address">Zelle <span>mrwilson27@gmail.com</span> <button type="button" class="copy-zelle">Copy</button></p>
-<p class="fine">A debit or credit card is taken on the PayPal page. Zelle sends from a bank account to the address above and does not take a card.</p>
+<p class="fine">Cards are taken on the PayPal page. An anonymous gift is not thanked by name. Zelle shows your name to the recipient and does not take a card.</p>
 <p class="fine zelle-note" role="status"></p>
 <h2>Mark Ryan Wilson</h2>
-<p>He is building The Watchful. From Chicago he publishes <a href="https://leaders.vote/">Leaders.vote</a>, the books <a href="https://www.amazon.com/Grind-Was-Never-Game-Artificial/dp/B0GQPW198K">The Grind Was Never the Game</a> and <a href="https://www.amazon.com/Pattern-Tribe-MMORPGs-Filtered-Cognition/dp/B0FFMD7CGB">The Pattern Tribe</a>, and the <a href="https://www.tankhealslay.com/">Tank Heal Slay</a> brand, and releases music as Maginary.</p>
-<p class="contact"><a href="mailto:markup.ux@gmail.com">markup.ux@gmail.com</a> · <a href="https://github.com/markup-ux">GitHub</a></p>
+<p>Making The Watchful.</p>
+<p class="contact">markup.ux@gmail.com</p>
 </section></div>
 <div id="hud">
 <div id="passage" hidden><span id="lineName"></span><span id="lineSpeed"></span><span id="lineStop"></span><div id="lineProgress"></div></div>
@@ -385,19 +394,27 @@ body:has(dialog[open]) #touchHud,.edit #touchHud{display:none!important}
 <dialog id="support" aria-labelledby="supportTitle"><div class="row"><h2 id="supportTitle">Support</h2><button class="close" id="closeSupport" aria-label="Close">×</button></div>
 <section class="sheet">
 <h2>Support development</h2>
-<p>The game is free to play. A donation helps the work continue.</p>
+<p>This game is free. A gift pays for the time to keep building it.</p>
+<div class="ways">
 <form action="https://www.paypal.com/donate" method="post" target="_blank">
 <input type="hidden" name="business" value="mrwilson27@gmail.com">
 <input type="hidden" name="currency_code" value="USD">
 <input type="hidden" name="item_name" value="The Watchful">
 <button class="give" type="submit">Card or PayPal</button>
 </form>
+<form action="https://www.paypal.com/donate" method="post" target="_blank">
+<input type="hidden" name="business" value="mrwilson27@gmail.com">
+<input type="hidden" name="currency_code" value="USD">
+<input type="hidden" name="item_name" value="The Watchful, anonymous">
+<button class="give" type="submit">Give anonymously</button>
+</form>
+</div>
 <p class="address">Zelle <span>mrwilson27@gmail.com</span> <button type="button" class="copy-zelle">Copy</button></p>
-<p class="fine">A debit or credit card is taken on the PayPal page. Zelle sends from a bank account to the address above and does not take a card.</p>
+<p class="fine">Cards are taken on the PayPal page. An anonymous gift is not thanked by name. Zelle shows your name to the recipient and does not take a card.</p>
 <p class="fine zelle-note" role="status"></p>
 <h2>Mark Ryan Wilson</h2>
-<p>He is building The Watchful. From Chicago he publishes <a href="https://leaders.vote/">Leaders.vote</a>, the books <a href="https://www.amazon.com/Grind-Was-Never-Game-Artificial/dp/B0GQPW198K">The Grind Was Never the Game</a> and <a href="https://www.amazon.com/Pattern-Tribe-MMORPGs-Filtered-Cognition/dp/B0FFMD7CGB">The Pattern Tribe</a>, and the <a href="https://www.tankhealslay.com/">Tank Heal Slay</a> brand, and releases music as Maginary.</p>
-<p class="contact"><a href="mailto:markup.ux@gmail.com">markup.ux@gmail.com</a> · <a href="https://github.com/markup-ux">GitHub</a></p>
+<p>Making The Watchful.</p>
+<p class="contact">markup.ux@gmail.com</p>
 </section></dialog>
 
 <script type="application/json" id="portraits">["assets/portrait.fc251c450cbcfd006b897a576c7147765afea8eebeebe8765a85e1fdc93babd7.png","assets/portrait.ea73a47ef8820d320a06e0099f02bf222528dad7688cb198810719b5f5be7ce6.png","assets/portrait.3583ba87dafaccf3e503584093d191deb6812218d11ab9657bed989d3ab10cd3.png","assets/portrait.cf00a7d5e19bc82e9845e31eeaa279596a0cd181f52d0d1f1fdcf271c19edf99.png","assets/portrait.a78b854b6ef28a032e385831a59d35dae0b908935cb54f5fe58c2514611f5072.png","assets/portrait.7796f34a82b023d1e495e088af63716f7bc0635ddd2f694f9a8270fae5c99a78.png","assets/portrait.90ab3a89976cc854817eb478ea2549eed83e2e8f901f43b0e62cf16d59f27b16.png","assets/portrait.fd90d8acbeb680387d1afd29ba4365e1eb971b3cedbe82a4e564ca556eda1aa2.png","assets/portrait.2ba9961e2c605410eba70fcf153155642841415b1366a4f6046d2ecd6b93545a.png","assets/portrait.7a497b56ff4a0edab62c8ce5b030a7eae84fde1e0bb799dd9e5183f5f2338eae.png","assets/portrait.6ba99c87dc41afe3736bcc2d317d5f36578cf3956eb5e8d35e383b8498b595c9.png","assets/portrait.43953cbfea326a7f1d1e25256b3cff12f513a3388812d5f836dbeb774d535c74.png","assets/portrait.8f11aa689f27cbd14cca32356c4b6e11688ddbe624885038a20fcb7e25ba541c.png","assets/portrait.1098ead3e9b5732fc1b1068617bc64a9250832ffa2449b99a29a9bad5cfab50d.png","assets/portrait.35b357caff34203515653eefa290bd971d7f4132f749774dfcc6f74781c8a8eb.png","assets/portrait.690d3f3f7f4b411009671afa46b66b19da439255010f9238938847a6b5e48c2f.png","assets/portrait.1f5caf83a9db3272bbeaba0173cd3d8542c4cc8dbeb3128267684b005728eb1f.png","assets/portrait.a17e331197dc2a1eceff8eed6988cc3bacd500bd2f3bd516dece5175948bd93a.png","assets/portrait.615ecfcd1654f796c4dd2eab280122d7751b2bced349923202b65800d2cd5adf.png","assets/portrait.0d7e2b099c2c58f35cbb5547a6ff2550611b4bea2c6c0b3761d6b3811e8c79d2.png","assets/portrait.203b75a13b3802c1c653495fd9918a0a9943159f2708efb431f42f43d11a23ae.png","assets/portrait.4f462cfe287c0c5b559a9982b28deb3a3ef84514a6d1f2a227c50f70ae9fbd9c.png","assets/portrait.49073f963a1e5d5869d5bb223219b7176277e4f35053f95ec9700f77ed48a538.png"]</script>
@@ -424,7 +441,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
  -->
-<script type="application/json" id="hero">[{"src":"assets/kaden.2f3f2402dc2f0374f74c7015bd0addde943aab75f9a1b0b8455d8c2a20ce1928.bin","size":4194304,"integrity":"sha256-Lz8kAtwvA3T3THAVvQrd3pQ6q3X5obC4RV2MKiDOGSg="},{"src":"assets/kaden.de2accc1bebed24e69e275b6ae4998c471ad82cda6e591c281dff17cd40fcef2.bin","size":4194304,"integrity":"sha256-3irMwb6+0k5p4nW2rkmYxHGtgs2m5ZHCgd/xfNQPzvI="},{"src":"assets/kaden.1a6211f274334993f24a0300f14ef0c22299ccfe4163fb58c5887e6fdbc51bb6.bin","size":4194304,"integrity":"sha256-GmIR8nQzSZPySgMA8U7wwiKZzP5BY/tYxYh+b9vFG7Y="},{"src":"assets/kaden.bc3ef182bee76a2f7ed1a718bd280d4d9290a550d5e9b49e3660a8352ba33b06.bin","size":4194304,"integrity":"sha256-vD7xgr7nai9+0acYvSgNTZKQpVDV6bSeNmCoNSujOwY="},{"src":"assets/kaden.098939f8518696173af95b0505602f16895299597c480a5023ceed61b3a8669e.bin","size":4194304,"integrity":"sha256-CYk5+FGGlhc6+VsFBWAvFolSmVl8SApQI87tYbOoZp4="},{"src":"assets/kaden.c3914db0ba59589576a455593b33e71a9e07835bf14978041f6763e0d0006dd2.bin","size":437114,"integrity":"sha256-w5FNsLpZWJV2pFVZOzPnGp4Hg1vxSXgEH2dj4NAAbdI="}]</script>
+<script type="application/json" id="hero">[{"src":"assets/kaden.ffb2f41df520cdafd54acbb25ac9e4d38d31e9aec8687b1827840ba0440ae216.bin","size":4194304,"integrity":"sha256-/7L0HfUgza/VSsuyWsnk040x6a7IaHsYJ4QLoEQK4hY="},{"src":"assets/kaden.f8fde39fcef5fbf0628aca71b486152aaee36e4db8ebfb3603bba61b2dd56b92.bin","size":4194304,"integrity":"sha256-+P3jn871+/BiispxtIYVKq7jbk246/s2A7umGy3Va5I="},{"src":"assets/kaden.6ec9dc531a64b797cc8ea55c50b2607aea3677e580338c379d8bd0fa8d33a4d2.bin","size":4194304,"integrity":"sha256-bsncUxpkt5fMjqVcULJgeuo2d+WAM4w3nYvQ+o0zpNI="},{"src":"assets/kaden.54ae58cf9f707f9b8b86cf43a796df1d1fd8a97f3efdf82b7d3b7d69742c2d7c.bin","size":4194304,"integrity":"sha256-VK5Yz59wf5uLhs9Dp5bfHR/YqX8+/fgrfTt9aXQsLXw="},{"src":"assets/kaden.0aaeb0ebdedb0370ce41984db68c8b45a428510f575b155220201c684690e88c.bin","size":4194304,"integrity":"sha256-Cq6w697bA3DOQZhNtoyLRaQoUQ9XWxVSICAcaEaQ6Iw="},{"src":"assets/kaden.4ad8a4717b75abf0eedade5915828e2961ea5aed9ad061aab34e6233427fe76b.bin","size":315891,"integrity":"sha256-StikcXt1q/Du2t5ZFYKOKWHqWu2a0GGqs05iM0J/52s="}]</script>
 
 <script defer src="assets/game.e63f5532a569f01df147d93e9301a24c92582be2b540e2494777d78aea163a21.js" integrity="sha256-5j9VMqVp8B3xR9k+kwGiTJJYK+K1QOJJR3fXiuoWOiE="></script>
 </body></html>
