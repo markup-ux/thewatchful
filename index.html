@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><link rel="canonical" href="https://thewatchfulgame.com/"><script src="assets/domain.ba520d36c73b067a26467bd94f69db402756c0e6e5134ecfa04d7289534e87b7.js" integrity="sha256-ulINNsc7BnomRnvZT2nbQCdWwOblE07PoE1yiVNOh7c="></script><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Watchful</title><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Crect%20width%3D%2248%22%20height%3D%2248%22%20rx%3D%2210%22%20fill%3D%22%23081929%22%2F%3E%3Cg%20stroke%3D%22%23ffdb91%22%20stroke-width%3D%222%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M24%203%2042%2013V35L24%2045%206%2035V13Z%20M15%2011H33L31%2017%2020%2029%2015%2037H33L29%2029%2017%2017Z%20M17%2016H31M18%2032H30%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+<html lang="en"><head><meta charset="utf-8"><link rel="canonical" href="https://thewatchfulgame.com/"><script src="/assets/domain.ba520d36c73b067a26467bd94f69db402756c0e6e5134ecfa04d7289534e87b7.js" integrity="sha256-ulINNsc7BnomRnvZT2nbQCdWwOblE07PoE1yiVNOh7c="></script><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Watchful</title><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Crect%20width%3D%2248%22%20height%3D%2248%22%20rx%3D%2210%22%20fill%3D%22%23081929%22%2F%3E%3Cg%20stroke%3D%22%23ffdb91%22%20stroke-width%3D%222%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M24%203%2042%2013V35L24%2045%206%2035V13Z%20M15%2011H33L31%2017%2020%2029%2015%2037H33L29%2029%2017%2017Z%20M17%2016H31M18%2032H30%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
 <style>
 :root{--gold:#f6d799;--jade:#8df4c8;--glass:#0b211ff2;--paper:#fff7df;--line:#dfca8a40;--muted:#b7c7bf;--panel:min(394px,96vw);font:15px 'Segoe UI',sans-serif;color:var(--paper);background:#061918}
 *{box-sizing:border-box}body{margin:0;overflow:hidden;user-select:none}
@@ -21,14 +21,15 @@ header>div{margin-right:auto}#hud button,#hud a{pointer-events:auto}
 .nav{display:flex;align-items:center;justify-content:center;gap:11px;background:#0b2220e8;box-shadow:0 4px 16px #00150933;border:1px solid #ffe9af86;color:var(--gold);height:41px;padding:0 14px;border-radius:5px;font-weight:500;font-size:14px}
 #help{width:41px;font:normal 21px Georgia}
 kbd{display:inline-flex;min-width:20px;align-items:center;justify-content:center;padding:2px 5px;background:#1b294199;border:1px solid #e7e6bd66;border-radius:4px;color:#fff6dc;font:600 11px 'Segoe UI',sans-serif}
-#rack{position:absolute;bottom:23px;left:50%;transform:translateX(-50%);display:flex;justify-content:center;gap:9px}
-.slot{position:relative;width:115px;display:grid;justify-items:center;gap:9px;align-items:center;color:white;text-shadow:1px 1px 4px #000}
-.slot .glyph{position:relative;border:1px solid var(--line);outline:1px solid var(--tint);outline-offset:2px;border-radius:50%;padding:9px;background:radial-gradient(circle,#29413d 0%,#071715 80%);width:57px;height:57px;color:var(--tint);transition:transform .22s;box-shadow:0 5px 25px #071b19}
+#hud{container-type:inline-size}
+#rack{--size:57px;position:absolute;bottom:20px;left:50%;transform:translateX(-50%);width:min(1488px,100% - 490px);grid-template-columns:repeat(12,minmax(0,1fr));row-gap:16px}
+.slot{position:relative;min-width:0;display:grid;grid-template-columns:100%;justify-items:center;gap:9px;align-items:center;color:white;text-shadow:1px 1px 4px #000}
+.slot .glyph{position:relative;border:1px solid var(--line);outline:1px solid var(--tint);outline-offset:2px;border-radius:50%;padding:calc(var(--size)*.15);background:radial-gradient(circle,#29413d 0%,#071715 80%);width:var(--size);height:var(--size);color:var(--tint);transition:transform .22s;box-shadow:0 5px 25px #071b19}
 .glyph svg{filter:drop-shadow(0 0 3px currentColor)}
 .slot.active .glyph,.slot:hover .glyph{transform:translateY(-5px);box-shadow:0 0 17px var(--tint);outline:2px solid var(--gold)}
-.slot b{font:500 13px 'Segoe UI',sans-serif;max-width:113px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slot b{font:500 13px 'Segoe UI',sans-serif;max-width:calc(100% - 3px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .slot.active b{color:var(--gold)}.slot kbd{position:absolute;right:-9px;top:-4px;background:#0a211e}
-.cd{display:none;position:absolute;inset:0;background:#001d19cf;border-radius:50%;color:#fff;font:500 19px/55px 'Segoe UI';text-align:center}
+.cd{display:none;position:absolute;inset:0;background:#001d19cf;border-radius:50%;color:#fff;font:500 17px/var(--size) 'Segoe UI';text-align:center}
 #reticle{position:absolute;left:50%;top:49%;transform:translate(-50%,-50%);width:9px;height:9px;border:1px solid #fff;box-shadow:0 0 4px #10231c;border-radius:50%;opacity:.83}
 #readout,#stats{position:absolute;bottom:27px;font-size:13px;line-height:1.8;text-shadow:0 1px 5px #000}
 #readout{left:2.3vw}#stats{right:2.3vw;text-align:right}
@@ -46,9 +47,23 @@ kbd{display:inline-flex;min-width:20px;align-items:center;justify-content:center
 .edit #editor{display:flex}
 .panelHead{padding:23px 24px 13px}.row{display:flex;align-items:center;gap:9px}.row>*:first-child{margin-right:auto}.close{font:22px Georgia;color:var(--gold);width:28px;height:28px}
 .panelHead h2{font-size:27px}.panelHead .micro{margin-bottom:7px;color:#9bd5b6}
-#slots{display:flex;gap:5px;margin:16px 0 2px}
-#slots button{flex:1;font:500 14px Georgia;border:1px solid var(--line);border-radius:4px;background:#071d1a;padding:9px 0;color:#adc2b9}
+#slots{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin:16px 0 2px}
+#slots button{font:500 12px 'Segoe UI',sans-serif;border:1px solid var(--line);border-radius:4px;background:#071d1a;padding:7px 0;color:#adc2b9}
 #slots .active,.choice .active{border-color:var(--gold);color:var(--gold);background:#394335}
+#abilityList{margin-bottom:16px;border-bottom:1px solid var(--line);padding-bottom:12px}
+#abilityList summary{cursor:pointer;font-size:13px;color:var(--gold)}
+#abilityList p{font-size:12px;line-height:1.45;color:#c2dace;margin:7px 0 10px}
+#abilities{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+#abilities button{display:flex;align-items:center;gap:7px;background:#081e1e;border:1px solid var(--line);border-radius:5px;padding:6px;font-size:12px;text-align:left}
+#abilities svg,#slots svg{flex:none;color:var(--tint);width:23px;height:23px}
+#slots svg{width:18px;height:18px;margin:0 auto 2px}
+#abilities button:hover,#abilities button:focus-visible{border-color:var(--tint)}
+[data-ability]{touch-action:none;cursor:grab}
+[data-ability].dragging{opacity:.45;cursor:grabbing}
+#slots .dropHere,.slot.dropHere .glyph{outline:2px solid var(--jade);outline-offset:2px;background:#205c4c;box-shadow:0 0 16px #5dfca288}
+#abilityDrag{position:fixed;z-index:30;pointer-events:none;transform:translate(-50%,calc(-100% - 16px));background:#071d1af5;color:var(--tint);border:1px solid currentColor;box-shadow:0 4px 20px #0008;border-radius:6px;font:600 14px 'Segoe UI',sans-serif;padding:8px 12px;white-space:nowrap}
+#editor.fixedAbility :is(#customFields,#adjustments,#motion,label[for=motion]){display:none}
+@media(max-height:640px){#slots svg{display:none}#slots button{padding:4px 0}}
 .scroll{overflow-y:auto;scrollbar-width:thin;scrollbar-color:#6b7965 transparent;padding:0 24px 16px;flex:1}
 label,legend{display:block;font-size:12px;color:var(--muted);font-weight:500;letter-spacing:.035em;margin:10px 0 5px}
 input[type=text],select{border:1px solid #bfd6a738;background:#091d1c;border-radius:4px;padding:8px 10px;width:100%;font-size:15px}
@@ -72,8 +87,8 @@ hr{border:0;border-top:1px solid var(--line);margin:13px 0 8px}
 dialog{background:#101b31;color:var(--paper);padding:24px 30px;border:1px solid #ceae6e8c;width:min(450px,93vw);border-radius:9px}
 dialog::backdrop{background:#01141090;backdrop-filter:blur(4px)}
 dl{margin:22px 0;display:grid;grid-template-columns:1fr 1.5fr;gap:11px;font-size:14px}dt{color:var(--gold)}dd{margin:0}dialog p{color:#c1d9d3;font-size:14px;line-height:1.55}
-@media(max-width:1160px){.edit #stats,.edit #readout,.edit #hint,.edit header{display:none}.edit .slot{width:82px}.edit .slot b{max-width:85px;font-size:11px}}
-@media(max-width:850px){#stats,#readout,#hint{display:none}.slot{width:88px}header h1{font-size:19px}#hint{gap:7px;font-size:11px}.slot b{max-width:90px}.slot .glyph{width:48px;height:48px}}
+@media(max-width:1160px){.edit #stats,.edit #readout,.edit #hint,.edit header{display:none}}
+@media(max-width:850px){#stats,#readout,#hint{display:none}header h1{font-size:19px}#hint{gap:7px;font-size:11px}}
 @media(max-height:760px){.panelHead{padding-top:14px}.panelHead h2{font-size:24px}#slots{margin-top:8px}.panelFoot{padding-top:10px}.slider{height:29px}#description{font-size:12px;margin:9px 0}}
 
 :root{--glass:#0a172cf5;--gold:#ffe2a8;--jade:#81e9ed;--muted:#b4c5d6;--paper:#fffffc}
@@ -93,7 +108,33 @@ kbd{background:#07132383;border:1px solid #ffe7b566;border-radius:3px;color:#fff
 #route{font:18px Georgia;color:#fff6da}#hint span+span{font-size:12px}
 #bearing{position:absolute;top:30px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:7px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;text-shadow:0 1px 4px #000,0 2px 9px #080e1d;font-weight:600}
 #needle{height:21px;width:21px;color:var(--gold);filter:drop-shadow(0 1px 4px #172847)}
-#stats{bottom:95px}#stats,#rack{display:none}.practice:not(.portrait) #rack,.edit #rack{display:flex}.practice:not(.portrait) #stats,.edit #stats{display:block}.practice #hint,.edit #hint,.portrait #bearing,.edit #bearing{display:none}
+#stats{bottom:95px}#stats,#rack{display:none}.practice:not(.portrait) #rack,.edit #rack{display:grid}.practice:not(.portrait) #stats,.edit #stats{display:block}.practice #hint,.edit #hint,.portrait #bearing,.edit #bearing{display:none}
+@container (min-width:1411px) and (max-width:1510px){
+  .slot b{font-size:11px}
+}
+@container (max-width:1410px){
+  #rack{width:min(1200px,100% - 32px);--size:clamp(47px,5.3cqw,57px)}
+  .slot b{font-size:clamp(11px,1.16cqw,12px)}
+  :is(.practice,.edit) #identity{left:auto;right:2.1vw;bottom:240px;justify-items:end}
+  :is(.practice,.edit) #readout{bottom:116px}
+  #stats{bottom:178px}
+}
+@container (max-width:930px){
+  #rack{width:min(600px,100% - 20px);grid-template-columns:repeat(6,minmax(0,1fr));--size:clamp(36px,9cqw,46px);bottom:13px}
+  .slot b{font-size:11px}
+  .slot kbd{right:-6px;font-size:10px;min-width:17px;padding:1px 3px}
+  :is(.practice,.edit) #readout,:is(.practice,.edit) #identity{display:none}
+  .practice #battle,.practice #interact{bottom:184px}
+}
+@container (max-width:470px){
+  .slot{gap:5px}
+  .slot b{white-space:normal;line-height:12px;height:24px;overflow-wrap:anywhere}
+  .practice #battle,.practice #interact{bottom:194px}
+}
+@container (max-width:345px){
+  .edit #rack,.edit #stats{display:none}
+  #rack{--size:32px}
+}
 #places{display:grid;gap:3px}#atlas{max-height:88vh;overflow-y:auto}#atlas #places button{padding:10px 7px}#atlas em{margin-top:2px}#bearing{background:linear-gradient(90deg,transparent,#06112a85 20%,#06112a85 80%,transparent);padding:4px 17px}#places button{display:flex;align-items:center;gap:20px;text-align:left;padding:13px 8px;border-bottom:1px solid #d5c09544}
 #places button:enabled:hover{background:#21365b}#places button:disabled{opacity:.52;cursor:default}
 #places span{font:19px Georgia}#places em{display:block;font:11px 'Segoe UI';color:#b7cedc;margin-top:4px}
@@ -109,8 +150,7 @@ kbd{background:#07132383;border:1px solid #ffe7b566;border-radius:3px;color:#fff
 .padMode #help{width:auto;font:500 13px 'Segoe UI',sans-serif}
 .padMode kbd,[data-pad]{font-family:'Segoe UI','Segoe UI Symbol',sans-serif}
 .padMode #identity kbd{letter-spacing:0;font-size:12px}
-.padMode #rack kbd{font-size:13px;top:-9px;right:-21px;letter-spacing:.03em;background:#0b1b36}
-.padMode #rack{gap:15px}
+.padMode #rack kbd.padBank{font-size:11px;white-space:nowrap;top:-8px;right:50%;transform:translateX(50%);background:#0b1b36;border-color:var(--gold)}
 .padMode .slot kbd .keysOnly{display:none}
 #guide{width:min(665px,95vw);max-height:92vh;overflow:auto;scrollbar-width:thin}
 #guide p,#atlas p{margin:11px 0}
@@ -261,7 +301,7 @@ body:has(dialog[open]) #touchHud,.edit #touchHud{display:none!important}
 .touchMode #bearing{top:74px}
 #touchHelp{display:none;margin:8px 0 4px;color:#c1d9d3;font-size:14px;line-height:1.5}
 .touchMode #touchHelp{display:block}
-#battle{position:absolute;left:2.2vw;bottom:118px;width:248px;display:grid;gap:7px;pointer-events:none;text-shadow:0 1px 4px #000}
+#battle{position:absolute;left:2.2vw;bottom:112px;width:min(292px,92vw);display:grid;gap:6px;padding:12px 14px;background:linear-gradient(110deg,#071529f5,#0b1b32d9);border-left:2px solid var(--gold);border-radius:3px;pointer-events:none;text-shadow:0 1px 4px #000}
 #battle[hidden]{display:none}
 #battle b{font:normal 18px Georgia,serif}
 #battle label{display:grid;grid-template-columns:22px 1fr 72px;gap:6px;align-items:center;font:600 10px 'Segoe UI',sans-serif;letter-spacing:.12em;color:var(--gold)}
@@ -272,13 +312,45 @@ body:has(dialog[open]) #touchHud,.edit #touchHud{display:none!important}
 #battleFoe{margin-top:4px}
 #battleFoe i b{background:linear-gradient(#e7f6c4,#6eae62)}
 #battle em{font:600 10px 'Segoe UI',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#d7ecff;font-style:normal}
-#battleLog{margin:2px 0 0;min-height:2.5em;font:14px/1.35 Georgia,serif;color:#fff6df;white-space:pre-line}
-#battleActs{display:flex;gap:6px}
-#battleActs button{pointer-events:auto;flex:1;background:#0c1b30ee;border:1px solid #ffe2a888;color:var(--gold);border-radius:4px;padding:6px 3px;font:600 10px 'Segoe UI',sans-serif;letter-spacing:.04em}
-#battleActs button:disabled{opacity:.45;cursor:default}
+#battleStatus{color:var(--jade);font:600 13px/1.4 'Segoe UI',sans-serif}
+#battleLog{margin:0;height:5.4em;overflow:hidden;font:13px/1.35 Georgia,serif;color:#fff6df;white-space:pre-line}
+#battleActs,#battleChoices:not([hidden]),#aidActions{display:flex;gap:4px}
+#aidStatus{color:#98ffce;font-size:12px}
+#aidStatus:empty{display:none}
+#battle #aidActions button{color:#a6ffda;border-color:#85f7cf66;background:#103434}
+#battle #aidActions button:enabled:hover{background:#235954}
+#battle button{pointer-events:auto;flex:1;background:#0c1b30ee;border:1px solid #ffe2a888;color:var(--gold);border-radius:4px;padding:7px 3px;font:600 11px 'Segoe UI',sans-serif}
+#battle button:disabled{opacity:.55;cursor:default}
+#battle button:enabled:hover,#battleSkill:enabled{background:#22475a;color:white;border-color:var(--jade)}
 .tag.locked .hp{outline:1px solid var(--gold);outline-offset:2px}
-.portrait #battle,.railRide #battle,.inTitan #battle{display:none}
-.touchMode #battle{bottom:240px}
+.portrait #battle,.railRide #battle,.inTitan #battle,.edit #battle{display:none}
+.touchMode #battle{bottom:208px}
+@media(max-height:640px),(max-width:700px){
+  #battle{gap:3px;padding:7px 10px}
+  #battleLog,#battle>div:first-child,.practice #identity,.practice #stats{display:none}
+  .touchMode #battle{bottom:154px}
+}
+@media(max-height:480px){
+  #battle,.touchMode #battle{bottom:86px;left:8px;zoom:.8}
+  .touchMode #battle{left:180px}
+}
+@media(max-width:1410px){
+  .touchMode.practice:not(.edit) #rack{width:min(600px,100% - 360px);grid-template-columns:repeat(6,minmax(0,1fr));--size:clamp(34px,5vw,46px);bottom:14px}
+  .touchMode.practice #battle,.touchMode.practice #interact{bottom:182px}
+  .touchMode.practice #stats,.touchMode.practice #readout{display:none}
+}
+@media(max-width:720px){
+  .touchMode.practice:not(.edit) #rack{width:calc(100% - 20px);--size:clamp(32px,9vw,44px)}
+  .touchMode.practice #touchActions,.touchMode.practice #moveStick{bottom:190px}
+  .touchMode.practice #battle,.touchMode.practice #interact{bottom:348px}
+}
+@media(max-height:480px){
+  .practice #rack,.touchMode.practice:not(.edit) #rack{--size:34px;bottom:10px;row-gap:13px}
+  .practice #rack b{display:none}
+  .practice #battle,.touchMode.practice #battle{bottom:132px}
+  .touchMode.practice #battle{left:calc(50% - 146px);bottom:132px}
+  .touchMode.practice #touchActions,.touchMode.practice #moveStick{bottom:106px}
+}
 #outfitRow{display:flex;align-items:center;gap:14px}
 #identity #colorsOpen{gap:7px;font-size:13px;color:var(--paper);padding:5px 0}
 #colorsOpen:before{content:"";width:13px;height:13px;background:var(--jacket);border:1px solid #fff9;border-radius:50%;box-shadow:0 0 0 2px #07142696}
@@ -296,6 +368,9 @@ body:has(dialog[open]) #touchHud,.edit #touchHud{display:none!important}
 #dyeStage span{position:absolute;inset:auto 0 13px;text-align:center;font-size:12px;color:#d6e3ec;pointer-events:none}
 #dyeControls{padding:23px 25px;display:grid;gap:18px}
 #dyeOutfits,#dyeParts{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+#dyeOutfits{grid-template-columns:repeat(3,1fr)}
+#dyeHelmet{color:var(--jade);border:1px solid #81e9ed55;border-radius:5px;font-size:13px;padding:8px 12px;white-space:nowrap}
+#dyeHelmet[aria-pressed=true]{background:#81e9ed16}
 #dyeOutfits button,#dyeParts button{border:1px solid #afc5ea44;border-radius:5px;padding:11px 8px;background:#07132688;color:#c9d8e8;font-size:14px}
 #dyeOutfits button[aria-pressed=true]{background:var(--gold);color:#101e35;font-weight:600}
 #dyeParts button{display:flex;align-items:center;gap:10px;padding:9px 12px}
@@ -337,7 +412,7 @@ body:has(dialog[open]) #touchHud,.edit #touchHud{display:none!important}
 <circle cx="30" cy="30" r="24"/><circle cx="30" cy="30" r="20" stroke-width=".7"/>
 <path d="M30 1v10m0 38v10M1 30h10m38 0h10M18 14h24M18 46h24M21 14c0 16 18 15 18 32M39 14c0 16-18 15-18 32M24 21h12M24 42l6-7 6 7z"/>
 <path d="M7 46Q0 42 3 28q5 5 4 18M53 46q7-4 4-18-5 5-4 18" fill="currentColor"/></symbol></svg>
-<div id="intro"><svg class="sigil"><use href="#seal"/></svg><h1>THE WATCHFUL</h1><p id="progress">Preparing the islands</p><a class="webRetry" href="./">Reload if loading stalls</a>
+<div id="intro"><svg class="sigil"><use href="#seal"/></svg><h1>THE WATCHFUL</h1><p id="progress">Preparing the islands</p><a class="webRetry" href="/">Reload if loading stalls</a>
 <div id="setupInfo" role="status"><strong>Adjusting graphics for your device</strong>Frame rate may start low and some textures may take a moment to appear.<span id="devNotice">This game is in development.</span></div>
 <section class="sheet" aria-label="Support and biography">
 <h2>Support development</h2>
@@ -393,11 +468,24 @@ body:has(dialog[open]) #touchHud,.edit #touchHud{display:none!important}
 <div id="battleFoe" hidden><b id="battleName"></b>
 <label>HP<i id="battleFoeHp"><b></b></i><span id="battleFoeText"></span></label>
 <em id="battleClaim"></em></div>
+<div id="battleStatus" role="status"></div>
+<div id="aidStatus" role="status"></div>
 <p id="battleLog"></p>
 <div id="battleActs">
+<button type="button" id="battleTarget" title="Cycle targets (Tab)">Target</button>
 <button type="button" id="battleEngage">Engage</button>
-<button type="button" id="battleSkill" disabled>Weapon skill</button>
+<button type="button" id="battleSkill" title="Suggested weapon skill (C)" disabled>Gleam</button>
 <button type="button" id="battleBrace">Brace</button>
+</div>
+<div id="aidActions">
+<button type="button" id="aidTarget" title="Switch between yourself and the Noon Engine selected with Tab">For: Self</button>
+<button type="button" id="mend" data-ability="mend" title="Spring Mend · 28 MP · Restore up to 60 HP three times · Drag to a slot">[ Mend</button>
+<button type="button" id="ward" data-ability="ward" title="Briar Ward · 24 MP · Absorb up to 120 damage for 8 seconds · Drag to a slot">] Ward</button>
+</div>
+<div id="battleChoices" hidden>
+<button type="button" title="Recover 24 MP · Links to Meridian">⇧5 · Gleam</button>
+<button type="button" title="Heavy damage · Links to Aphelion">⇧6 · Meridian</button>
+<button type="button" title="Drain HP · Links to Gleam">⇧7 · Aphelion</button>
 </div>
 </section>
 <div id="rack"></div>
@@ -415,7 +503,11 @@ body:has(dialog[open]) #touchHud,.edit #touchHud{display:none!important}
 <aside id="editor" aria-label="Ability workshop">
 <div class="panelHead"><div class="row"><div><p class="micro">Workshop</p><h2>Shape an ability</h2></div><button id="close" class="close" title="Close workshop">×</button></div><div id="slots"></div><span class="padOnly">↑ ↓ Choose &nbsp; ← → Adjust &nbsp; <b data-pad="south"></b> Apply &nbsp; <b data-pad="east"></b> Back</span></div>
 <div class="scroll">
+<details id="abilityList" open><summary>Ability library</summary>
+<p>Drag to a numbered slot or the hotbar. Drag between slots to swap. Click an ability to preview it.</p>
+<div id="abilities"></div></details>
 <div id="gait"><p class="micro">Character motion</p></div>
+<div id="customFields">
 <label for="spellName">Name</label><input id="spellName" type="text" maxlength="24" autocomplete="off">
 <fieldset><legend>Kind</legend><div class="choice" id="kinds"><button data-kind="spell">Spell</button><button data-kind="skill">Skill</button></div></fieldset>
 <div id="spellFields">
@@ -429,23 +521,27 @@ body:has(dialog[open]) #touchHud,.edit #touchHud{display:none!important}
 <fieldset><legend>Strike</legend><div class="choice" id="strikes"><button data-strike="jab">Jab</button><button data-strike="kick">Kick</button><button data-strike="combo">Combo</button><button data-strike="block">Block</button></div></fieldset>
 <div class="slider"><label for="reach">Reach</label><input id="reach" type="range" min="1.2" max="5" step=".2"><output></output></div>
 </div>
+</div>
 <div id="pose"><canvas id="poseView" width="640" height="336"></canvas>
 <label for="motion">Animation</label><select id="motion"></select></div>
 <div id="description"></div>
+<div id="adjustments">
 <div class="slider"><label for="power">Power</label><input id="power" type="range" min="5" max="100" step="5"><output></output></div>
 <div class="slider"><label for="cooldown">Cooldown</label><input id="cooldown" type="range" min=".5" max="9" step=".5"><output></output></div>
 <hr><label>Spell color</label><div id="palette"></div>
 </div>
-<div class="panelFoot"><div id="status" role="status">Test your changes before saving.</div><div class="buttons"><button class="secondary" id="trial">Test cast</button><button class="primary" id="save">Save to 1</button></div>
+</div>
+<div class="panelFoot"><div id="status" role="status">Test your changes before saving.</div><div class="buttons"><button class="secondary" id="trial">Test cast</button><button class="primary" id="save" data-ability="draft" title="Click to save, or drag this ability to another slot">Save to 1</button></div>
 <div class="tools"><button id="restore">Restore preset</button><button id="export">Export book</button><button id="import">Import book</button><input id="upload" type="file" accept=".json,application/json" hidden></div>
 </div></aside>
 <dialog id="colors" aria-labelledby="colorsTitle">
 <div class="row"><div><div class="micro">Kaden Wells</div><h2 id="colorsTitle">Outfit colors</h2></div>
+<button id="dyeHelmet" hidden aria-label="Solstice helmet">Helmet on</button>
 <button id="colorsClose" class="close" aria-label="Close outfit colors">×</button></div>
 <div id="dyeBody">
 <div id="dyeStage"><span>Drag to rotate</span></div>
 <div id="dyeControls">
-  <div id="dyeOutfits" role="group" aria-label="Outfit"><button value="resistance">Resistance</button><button value="eclipse">Eclipse</button></div>
+  <div id="dyeOutfits" role="group" aria-label="Outfit"><button value="resistance">Resistance</button><button value="eclipse">Eclipse</button><button value="solstice">Solstice</button></div>
   <div id="dyeParts" role="group" aria-label="Garment"><button value="jacket">Jacket</button><button value="shirt">Shirt</button><button value="trousers">Trousers</button><button value="boots">Boots</button></div>
   <div><div id="dyeLabelRow"><span id="dyeLabel" class="micro"></span><button id="dyeOriginal">Original color</button></div>
   <div id="dyePalette" role="group" aria-labelledby="dyeLabel"></div></div>
@@ -496,9 +592,11 @@ body:has(dialog[open]) #touchHud,.edit #touchHud{display:none!important}
 <tr><td>Companions</td><td>V</td><td>Left stick click</td></tr>
 <tr><td>Rise · Descend</td><td>Space · C</td><td data-pad="triggers"></td></tr>
 <tr><td>Zoom</td><td>Wheel</td><td>D-pad ↑ ↓</td></tr>
-<tr><td>Cast 1 to 4</td><td>1 2 3 4</td><td data-pad="cast"></td></tr>
-<tr><td>Target · Engage</td><td>Tab · Enter</td><td>Action button when it says Engage</td></tr>
-<tr><td>Weapon skill · Brace</td><td>C · I</td><td>On the combat panel</td></tr>
+<tr><td>Ability slots 1–12</td><td>1–9, 0, -, =</td><td><span data-pad="cast"></span><br><b data-pad="lb"></b> + ← / → to switch groups</td></tr>
+<tr><td>Target · Engage / disengage</td><td>Tab · Enter</td><td>L2 / LT + <span data-pad="east"></span> / <span data-pad="south"></span></td></tr>
+<tr><td>Suggested skill · Brace</td><td>C · I</td><td>L2 / LT + <span data-pad="west"></span> / <span data-pad="north"></span></td></tr>
+<tr><td>Spring Mend · Briar Ward</td><td>[ · ] &nbsp; Shift for Tab target</td><td>Choose For: Self or Target in battle</td></tr>
+<tr><td>Gleam → Meridian → Aphelion</td><td>Shift + 5 / 6 / 7</td><td>1,000 TP per skill minimum</td></tr>
 <tr><td>Spell workshop</td><td>B</td><td data-pad="west"></td></tr>
 <tr><td>World map</td><td>M</td><td>D-pad → or <span data-pad="map"></span></td></tr>
 <tr><td>Change outfit</td><td>O</td><td data-pad="north"></td></tr>
@@ -537,7 +635,7 @@ body:has(dialog[open]) #touchHud,.edit #touchHud{display:none!important}
 <p class="contact">markup.ux@gmail.com</p>
 </section></dialog>
 
-<script type="application/json" id="portraits">["assets/portrait.fc251c450cbcfd006b897a576c7147765afea8eebeebe8765a85e1fdc93babd7.png","assets/portrait.ea73a47ef8820d320a06e0099f02bf222528dad7688cb198810719b5f5be7ce6.png","assets/portrait.3583ba87dafaccf3e503584093d191deb6812218d11ab9657bed989d3ab10cd3.png","assets/portrait.cf00a7d5e19bc82e9845e31eeaa279596a0cd181f52d0d1f1fdcf271c19edf99.png","assets/portrait.a78b854b6ef28a032e385831a59d35dae0b908935cb54f5fe58c2514611f5072.png","assets/portrait.7796f34a82b023d1e495e088af63716f7bc0635ddd2f694f9a8270fae5c99a78.png","assets/portrait.90ab3a89976cc854817eb478ea2549eed83e2e8f901f43b0e62cf16d59f27b16.png","assets/portrait.fd90d8acbeb680387d1afd29ba4365e1eb971b3cedbe82a4e564ca556eda1aa2.png","assets/portrait.2ba9961e2c605410eba70fcf153155642841415b1366a4f6046d2ecd6b93545a.png","assets/portrait.7a497b56ff4a0edab62c8ce5b030a7eae84fde1e0bb799dd9e5183f5f2338eae.png","assets/portrait.6ba99c87dc41afe3736bcc2d317d5f36578cf3956eb5e8d35e383b8498b595c9.png","assets/portrait.43953cbfea326a7f1d1e25256b3cff12f513a3388812d5f836dbeb774d535c74.png","assets/portrait.8f11aa689f27cbd14cca32356c4b6e11688ddbe624885038a20fcb7e25ba541c.png","assets/portrait.1098ead3e9b5732fc1b1068617bc64a9250832ffa2449b99a29a9bad5cfab50d.png","assets/portrait.35b357caff34203515653eefa290bd971d7f4132f749774dfcc6f74781c8a8eb.png","assets/portrait.690d3f3f7f4b411009671afa46b66b19da439255010f9238938847a6b5e48c2f.png","assets/portrait.1f5caf83a9db3272bbeaba0173cd3d8542c4cc8dbeb3128267684b005728eb1f.png","assets/portrait.a17e331197dc2a1eceff8eed6988cc3bacd500bd2f3bd516dece5175948bd93a.png","assets/portrait.615ecfcd1654f796c4dd2eab280122d7751b2bced349923202b65800d2cd5adf.png","assets/portrait.0d7e2b099c2c58f35cbb5547a6ff2550611b4bea2c6c0b3761d6b3811e8c79d2.png","assets/portrait.203b75a13b3802c1c653495fd9918a0a9943159f2708efb431f42f43d11a23ae.png","assets/portrait.4f462cfe287c0c5b559a9982b28deb3a3ef84514a6d1f2a227c50f70ae9fbd9c.png","assets/portrait.49073f963a1e5d5869d5bb223219b7176277e4f35053f95ec9700f77ed48a538.png"]</script>
+<script type="application/json" id="portraits">["/assets/portrait.fc251c450cbcfd006b897a576c7147765afea8eebeebe8765a85e1fdc93babd7.png","/assets/portrait.ea73a47ef8820d320a06e0099f02bf222528dad7688cb198810719b5f5be7ce6.png","/assets/portrait.3583ba87dafaccf3e503584093d191deb6812218d11ab9657bed989d3ab10cd3.png","/assets/portrait.cf00a7d5e19bc82e9845e31eeaa279596a0cd181f52d0d1f1fdcf271c19edf99.png","/assets/portrait.a78b854b6ef28a032e385831a59d35dae0b908935cb54f5fe58c2514611f5072.png","/assets/portrait.7796f34a82b023d1e495e088af63716f7bc0635ddd2f694f9a8270fae5c99a78.png","/assets/portrait.90ab3a89976cc854817eb478ea2549eed83e2e8f901f43b0e62cf16d59f27b16.png","/assets/portrait.fd90d8acbeb680387d1afd29ba4365e1eb971b3cedbe82a4e564ca556eda1aa2.png","/assets/portrait.2ba9961e2c605410eba70fcf153155642841415b1366a4f6046d2ecd6b93545a.png","/assets/portrait.7a497b56ff4a0edab62c8ce5b030a7eae84fde1e0bb799dd9e5183f5f2338eae.png","/assets/portrait.6ba99c87dc41afe3736bcc2d317d5f36578cf3956eb5e8d35e383b8498b595c9.png","/assets/portrait.43953cbfea326a7f1d1e25256b3cff12f513a3388812d5f836dbeb774d535c74.png","/assets/portrait.8f11aa689f27cbd14cca32356c4b6e11688ddbe624885038a20fcb7e25ba541c.png","/assets/portrait.1098ead3e9b5732fc1b1068617bc64a9250832ffa2449b99a29a9bad5cfab50d.png","/assets/portrait.35b357caff34203515653eefa290bd971d7f4132f749774dfcc6f74781c8a8eb.png","/assets/portrait.690d3f3f7f4b411009671afa46b66b19da439255010f9238938847a6b5e48c2f.png","/assets/portrait.1f5caf83a9db3272bbeaba0173cd3d8542c4cc8dbeb3128267684b005728eb1f.png","/assets/portrait.a17e331197dc2a1eceff8eed6988cc3bacd500bd2f3bd516dece5175948bd93a.png","/assets/portrait.615ecfcd1654f796c4dd2eab280122d7751b2bced349923202b65800d2cd5adf.png","/assets/portrait.0d7e2b099c2c58f35cbb5547a6ff2550611b4bea2c6c0b3761d6b3811e8c79d2.png","/assets/portrait.203b75a13b3802c1c653495fd9918a0a9943159f2708efb431f42f43d11a23ae.png","/assets/portrait.4f462cfe287c0c5b559a9982b28deb3a3ef84514a6d1f2a227c50f70ae9fbd9c.png","/assets/portrait.49073f963a1e5d5869d5bb223219b7176277e4f35053f95ec9700f77ed48a538.png"]</script>
 <!-- Three.js
 The MIT License
 
@@ -561,7 +659,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
  -->
-<script type="application/json" id="hero">[{"src":"assets/kaden.5b5043766908574db8532561191e94de4e0626a5af8f8d03b21a2a839fee075b.bin","size":4194304,"integrity":"sha256-W1BDdmkIV024UyVhGR6U3k4GJqWvj40Dshoqg5/uB1s="},{"src":"assets/kaden.36c1c1b354bac0545651c94ac50b5bcb864c97b2eee933d9a2a666f784fe5dcd.bin","size":4194304,"integrity":"sha256-NsHBs1S6wFRWUclKxQtby4ZMl7Lu6TPZoqZm94T+Xc0="},{"src":"assets/kaden.6282a547f39d35787ccc776aa65d0727a124edd4067f400e26502669f71d6fa6.bin","size":4194304,"integrity":"sha256-YoKlR/OdNXh8zHdqpl0HJ6Ek7dQGf0AOJlAmafcdb6Y="},{"src":"assets/kaden.52ef65f827303f701b3f82ae159103a53b508211dad85589d4e3ea1bceb5a33e.bin","size":4194304,"integrity":"sha256-Uu9l+CcwP3AbP4KuFZEDpTtQghHa2FWJ1OPqG861oz4="},{"src":"assets/kaden.27fe4428bf08965f6536c2fd2120a2a2ebbf698cc55bd79fa53616973744066b.bin","size":4194304,"integrity":"sha256-J/5EKL8Ill9lNsL9ISCiouu/aYzFW9efpTYWlzdEBms="},{"src":"assets/kaden.bd1693a4cb67c1febbadd6d35f9ddbc445ccd6f7c96bc0e0c4cc9212899a0775.bin","size":1093154,"integrity":"sha256-vRaTpMtnwf67rdbTX53bxEXM1vfJa8DgxMySEomaB3U="}]</script>
+<script type="application/json" id="hero">[{"src":"/assets/kaden.8ffef86736dea28ac52995f649e05c1196ad7387fda6d278e1703b5ac5f39f65.bin","size":4194304,"integrity":"sha256-j/74ZzbeoorFKZX2SeBcEZatc4f9ptJ44XA7WsXzn2U="},{"src":"/assets/kaden.69f8fdd61210bc7e4fc608119db56801eccaa2a3864f9b19ad976a98ce02ca71.bin","size":4194304,"integrity":"sha256-afj91hIQvH5PxggRnbVoAezKoqOGT5sZrZdqmM4CynE="},{"src":"/assets/kaden.f567cb8a33db81ed8e26c6d63051d30fa161020dcecfea8922b0abb3f8399d01.bin","size":4194304,"integrity":"sha256-9WfLijPbge2OJsbWMFHTD6FhAg3Oz+qJIrCrs/g5nQE="},{"src":"/assets/kaden.4e28d77595433e7419c2a47e956c5fcd342ae8ae70e418739026f02c1251f04d.bin","size":4194304,"integrity":"sha256-TijXdZVDPnQZwqR+lWxfzTQq6K5w5BhzkCbwLBJR8E0="},{"src":"/assets/kaden.be04bbc357fc82759cee7fcb1755b0505b821b5801a8f8f2c3df5de7f51aa200.bin","size":4194304,"integrity":"sha256-vgS7w1f8gnWc7n/LF1WwUFuCG1gBqPjyw99d5/UaogA="},{"src":"/assets/kaden.0edd44031b5672a409b97f4056737b33037eeceaba62edff3ff7ee88bcddbc23.bin","size":4194304,"integrity":"sha256-Dt1EAxtWcqQJuX9AVnN7MwN+7Oq6Yu3/P/fuiLzdvCM="},{"src":"/assets/kaden.63b8ee8ae8006bbc7fbefed80812690e6c9e508f2866cce11f890ff6ee18b101.bin","size":1104195,"integrity":"sha256-Y7juiugAa7x/vv7YCBJpDmyeUI8oZszhH4kP9u4YsQE="}]</script>
 
-<script defer src="assets/game.19445767e2a5491a8e2bb5c69ede01593f4603c26d91b827800e2b411b97352d.js" integrity="sha256-GURXZ+KlSRqOK7XGnt4BWT9GA8JtkbgngA4rQRuXNS0="></script>
+<script defer src="/assets/game.3dd2d70ad8118bb56a332c0d2801b72468cd75e86d8f941e8c71ea5b34866919.js" integrity="sha256-PdLXCtgRi7VqMywNKAG3JGjNdehtj5QejHHqWzSGaRk="></script>
 </body></html>
