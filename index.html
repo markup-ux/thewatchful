@@ -226,6 +226,9 @@ body:not(.padMode) #floors [data-level]:enabled:is(:focus-visible,:hover),.padMo
 .railRide :is(#outfit,#companions,#placesOpen,#open,#targetText,#rack,#stats,#hint,#bearing,#reticle,#packStatus){display:none!important}
 #passage{--signal:#82eee0;position:absolute;top:19px;left:50%;transform:translateX(-50%);width:min(364px,88vw);border-radius:5px;padding:11px 16px 14px;color:white;background:linear-gradient(108deg,#061b30f7,#061429de);box-shadow:0 3px 15px #07172338;border:1px solid #baddeb4a;overflow:hidden;text-shadow:0 1px 3px #06162c}
 #passage.sun{--signal:#ffc476}
+.surfRide #touchSprint{display:none}
+.surfRide #passage{--signal:#63fff2}
+.surfRide #lineName{letter-spacing:.12em}
 #tramPosture{color:#bafff2;border-color:#87e8d885;background:#06242bd9}
 #tramPosture[hidden]{display:none}
 @media(min-width:911px) and (max-width:1030px){#tramPosture{padding:0 7px;gap:6px}}
@@ -252,6 +255,19 @@ body:not(.padMode) #floors [data-level]:enabled:is(:focus-visible,:hover),.padMo
 .inTitan #interact{bottom:4%}
 body:has(#interact:not([hidden])) #hint{display:none}
 @media(max-width:780px){#interact,.inTitan #interact{bottom:104px}#alternate{bottom:154px}}
+@media(max-width:630px){
+  .surfStation #interact small,.surfRide #interact small{display:none}
+  .touchMode.surfStation #interact{bottom:180px}
+  .touchMode.surfStation #alternate{bottom:232px}
+  .touchMode.surfRide #interact{bottom:114px}
+  .touchMode:is(.surfStation,.surfRide) :is(#readout,#identity){display:none}
+}
+@media(max-height:490px){
+  .touchMode.surfStation #interact small{display:none}
+  .touchMode.surfStation #interact{bottom:20px}
+  .touchMode.surfStation #alternate{bottom:72px}
+  .touchMode:is(.surfStation,.surfRide) :is(#readout,#identity){display:none}
+}
 #intro.invisible,#tuning.invisible{opacity:0}
 #setupInfo{margin-top:26px;max-width:min(415px,90vw);text-align:center;color:#d9e6f5;font:15px/1.5 'Segoe UI',sans-serif;text-wrap:balance}
 #setupInfo::before{content:"";display:block;margin:0 auto 19px;width:110px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
@@ -587,14 +603,15 @@ body:has(dialog[open]) #touchHud,.edit #touchHud{display:none!important}
 <button type="button" id="sfxMute" aria-label="Mute sound effects" aria-pressed="false">Mute</button></div>
 <button id="skyCycle" type="button" title="Cycle through Auto, Noon, Sunset, Midnight and Dawn"><span>Time of day</span><kbd class="keysOnly">Y</kbd><span id="skyMode" aria-live="polite">Auto</span><span aria-hidden="true">›</span></button>
 <button id="graphics" type="button" title="Auto matches this computer and only steps down if frames still slip. L cycles Quiet, Balanced, Full, and Auto."><span>Graphics</span><kbd class="keysOnly">L</kbd><span id="profileName" aria-live="polite">Auto</span><span aria-hidden="true">›</span></button>
-<p id="touchHelp">Drag the left stick to move and the world to look. Pinch to zoom. Pull the stick back to stop auto-run. On the harbor line, steer to surf by hand. Down and Up appear while flying.</p>
+<p id="touchHelp">Drag the left stick to move and the world to look. Pinch to zoom. Pull the stick back to stop auto-run. At Sunbreak Beach, tap Change run, then Surf. Steer to carve and tap Jump for air. Down and Up appear while flying.</p>
 <p id="guideRoute">Take Tideway from map 20 or Sunfall from 21. Board with G, ○ or B. Use it again to request the next stop. P or a right stick click switches views.<br>On Tideway, press F, □ or X to move between your seat and the standing bay at the front of the car.<br>Board Tideway in Tour mode with J, R1 + ○ or RB + B. The scenic track passes Aster Hangar, both Zord yards, Winter Court and the Sumir highlands. All 14 stops and both ride views are available.<br>Sunfall has steep drops and inversions. For reverse launches and extra seat flips, board in Thrill mode with J, R1 + ○ or RB + B. Take Tideway for a gentler trip.<br>Both stop at the Zord platforms at map destinations 11 and 12. Board from a lit pad, walk to a chair and sit to pilot. Land and stand up, then step away from the chairs to exit. Press the same button to cancel the exit or reboard within 15 seconds.</p>
 <table id="bindings"><thead><tr><th>Action</th><th>Keyboard</th><th>Controller</th></tr></thead><tbody>
 <tr><td>Move and look</td><td>WASD · Drag</td><td>Left · Right stick</td></tr>
 <tr><td>Auto-run · Cancel</td><td>X · S or move back</td><td><b data-pad="lb"></b> · Pull the left stick back</td></tr>
 <tr><td>Auto-sprint</td><td>Z</td><td><b data-pad="lb"></b> + <b data-pad="rb"></b></td></tr>
-<tr><td>Surf the harbor · Step off</td><td>G at the gold mark</td><td>G at the gold mark</td></tr>
-<tr><td>Auto surf · Manual</td><td>X · Steer with A D</td><td>X · Left stick</td></tr>
+<tr><td>Sunbreak Beach · Map 41<br>Change run · Surf / return</td><td>J · G</td><td><b data-pad="rb"></b> + <b data-pad="east"></b> · <b data-pad="east"></b></td></tr>
+<tr><td>Carve · Speed up / slow down</td><td>A D · W S</td><td>Left stick</td></tr>
+<tr><td>Auto surf · Jump</td><td>X · F or Space</td><td><b data-pad="west"></b> · <b data-pad="south"></b></td></tr>
 <tr><td>Run or boost</td><td>Hold Shift</td><td>Hold <b data-pad="rb"></b></td></tr>
 <tr><td>Jump · Double jump · Fly</td><td>F × 1 / 2 / 3</td><td><b data-pad="south"></b> × 1 / 2 / 3</td></tr>
 <tr><td>Land during flight</td><td>F</td><td data-pad="south"></td></tr>
@@ -672,5 +689,5 @@ THE SOFTWARE.
  -->
 <script type="application/json" id="hero">[{"src":"/assets/kaden.0019349353d46ea060f217890b0a3da4cf61a987297dd358323849357b238b47.bin","size":4194304,"integrity":"sha256-ABk0k1PUbqBg8heJCwo9pM9hqYcpfdNYMjhJNXsji0c="},{"src":"/assets/kaden.ad4eafc212b21d46fbd293bca823c858f4ad5f1175d9c5a406168ea474ac637b.bin","size":4194304,"integrity":"sha256-rU6vwhKyHUb70pO8qCPIWPStXxF12cWkBhaOpHSsY3s="},{"src":"/assets/kaden.4621caf80902d0995349dc3724a36c516f443a6540d1a1326c8f85e7c5094c38.bin","size":4194304,"integrity":"sha256-RiHK+AkC0JlTSdw3JKNsUW9EOmVA0aEybI+F58UJTDg="},{"src":"/assets/kaden.e7010b7c7c9297a6fa03511101af24db3a7610ee8033e002784001655d3f6e53.bin","size":4194304,"integrity":"sha256-5wELfHySl6b6A1ERAa8k2zp2EO6AM+ACeEABZV0/blM="},{"src":"/assets/kaden.2e74b1fc38f98e8c1436887a7b357b76d8d2c0c1a13c403d9906ea785d4a5980.bin","size":4194304,"integrity":"sha256-LnSx/Dj5jowUNoh6ezV7dtjSwMGhPEA9mQbqeF1KWYA="},{"src":"/assets/kaden.0ca8e6c08972873e7aed619507de897bef486bf844e85c5b20f5398ae88cf5e2.bin","size":4194304,"integrity":"sha256-DKjmwIlyhz567WGVB96Je+9Ia/hE6FxbIPU5iuiM9eI="},{"src":"/assets/kaden.b654fdc0241df6a9b0091b3f2c92e228d1fd2eb53f2749db278a077652527fe1.bin","size":1102907,"integrity":"sha256-tlT9wCQd9qmwCRs/LJLiKNH9LrU/J0nbJ4oHdlJSf+E="}]</script>
 <script type="application/json" id="winter-data">[{"src":"/assets/winter.0c415cb9ffb1d53f2e5ce19a1a011a1a7a2e8745a45ed416d456f40bde6a74f2.bin","size":4194304,"integrity":"sha256-DEFcuf+x1T8uXOGaGgEaGnouh0WkXtQW1Fb0C95qdPI="},{"src":"/assets/winter.7b0a5d139717a4ae178bbd842587aaac41ff504eb77ed210b6f2e7ea41cca067.bin","size":4194304,"integrity":"sha256-ewpdE5cXpK4Xi72EJYeqrEH/UE63ftIQtvLn6kHMoGc="},{"src":"/assets/winter.4c9459cfb36dcf8673ff7c4acc3bdd0245b042a39c4c9191772b44188f7a8385.bin","size":4194304,"integrity":"sha256-TJRZz7Ntz4Zz/3xKzDvdAkWwQqOcTJGRdytEGI96g4U="},{"src":"/assets/winter.7d193f9d6e30b1999a28b66565e7bed1461f303b5868aff147a4618450798f5f.bin","size":4194304,"integrity":"sha256-fRk/nW4wsZmaKLZlZee+0UYfMDtYaK/xR6RhhFB5j18="},{"src":"/assets/winter.9e39b4fa9be49ad789dc5e8b8dcd393baa9ce40fbd296aebcde1d37b0bbbfec2.bin","size":4194304,"integrity":"sha256-njm0+pvkmteJ3F6Ljc05O6qc5A+9KWrrzeHTewu7/sI="},{"src":"/assets/winter.04739c1e322892dcddf8d6c35660ab678711b2ba867914abeaf6ace69a43c045.bin","size":4194304,"integrity":"sha256-BHOcHjIoktzd+NbDVmCrZ4cRsrqGeRSr6vas5ppDwEU="},{"src":"/assets/winter.5fed00f2ea9014de2bc28db92772f9bebd7b491f2d2a1980bf889df0b9cdf0ad.bin","size":4194304,"integrity":"sha256-X+0A8uqQFN4rwo25J3L5vr17SR8tKhmAv4id8LnN8K0="},{"src":"/assets/winter.6b7700292116d9806724e60f7398a383c29f8a48e6c1beb07a907a59bd99e2c3.bin","size":4194304,"integrity":"sha256-a3cAKSEW2YBnJOYPc5ijg8Kfikjmwb6wepB6Wb2Z4sM="},{"src":"/assets/winter.31277a1bc1dc6ebc34d6e44428d984358961f279e3cae6d8aceab220d563bf21.bin","size":4194304,"integrity":"sha256-MSd6G8Hcbrw01uREKNmENYlh8nnjyubYrOqyINVjvyE="},{"src":"/assets/winter.3a86d68e8d438b307a0ecdbac5489699e17169041479ef35f43fb619e27eda05.bin","size":4194304,"integrity":"sha256-OobWjo1DizB6Ds26xUiWmeFxaQQUee819D+2GeJ+2gU="},{"src":"/assets/winter.50b1d6045bf7d45b15abd6b309c37b510a9b10476dd87da9d05a2edfef488ca2.bin","size":4194304,"integrity":"sha256-ULHWBFv31FsVq9azCcN7UQqbEEdt2H2p0Fou3+9IjKI="},{"src":"/assets/winter.dacabfa19e67645c3566a635ce02ee747c4517b74c47a7daf50ef8d06a610d34.bin","size":4194304,"integrity":"sha256-2sq/oZ5nZFw1ZqY1zgLudHxFF7dMR6fa9Q740GphDTQ="},{"src":"/assets/winter.57160227a964037294dcee5bf8b27395882bfcdb46e2a1cbc6841457d19ac80f.bin","size":4194304,"integrity":"sha256-VxYCJ6lkA3KU3O5b+LJzlYgr/NtG4qHLxoQUV9GayA8="},{"src":"/assets/winter.7128ae4bf53a8792bbbd8a84c307182a45d68d8f36e62e7d6eadabf1ce507854.bin","size":4194304,"integrity":"sha256-cSiuS/U6h5K7vYqEwwcYKkXWjY825i59bq2r8c5QeFQ="},{"src":"/assets/winter.6eeb7d9e40008fb226b4740656a32e0b7c6b45a0cbf9486290f69868f95ead16.bin","size":4194304,"integrity":"sha256-but9nkAAj7ImtHQGVqMuC3xrRaDL+UhikPaYaPlerRY="},{"src":"/assets/winter.17a437866e1d9e72ba43e717520e11493ab492f06bfc97ddcda3f0d93eb6e495.bin","size":4194304,"integrity":"sha256-F6Q3hm4dnnK6Q+cXUg4RSTq0kvBr/JfdzaPw2T625JU="},{"src":"/assets/winter.de4995eaa985a56568d0e8f5b3956222de5d20d7bd30a5576ee4edbec1719950.bin","size":4194304,"integrity":"sha256-3kmV6qmFpWVo0Oj1s5ViIt5dINe9MKVXbuTtvsFxmVA="},{"src":"/assets/winter.9d1d4fa0ae13cb2750cf5fba68b2e6ec9cb25c3d4ab55b7b3985087c8dd22e0c.bin","size":4194304,"integrity":"sha256-nR1PoK4TyydQz1+6aLLm7JyyXD1KtVt7OYUIfI3SLgw="},{"src":"/assets/winter.fecf1f26a20dccb7c651b260c4b01fbef3d7d9c96387a486d2ec2b959c6f4c58.bin","size":19313,"integrity":"sha256-/s8fJqINzLfGUbJgxLAfvvPX2cljh6SG0uwrlZxvTFg="}]</script>
-<script defer src="/assets/game.547711b02be747e389db4d08f230781a5f6eaceb6416a28f0f7e35b971533673.js" integrity="sha256-VHcRsCvnR+OJ200I8jB4Gl9urOtkFqKPD341uXFTNnM="></script>
+<script defer src="/assets/game.22ab45e012332dcd1b0f0b66abbca77fb5603262f2b0024606804df920871a77.js" integrity="sha256-IqtF4BIzLc0bDwtmq7ynf7VgMmLysAJGBoBN+SCHGnc="></script>
 </body></html>
