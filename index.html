@@ -226,15 +226,39 @@ body:not(.padMode) #floors [data-level]:enabled:is(:focus-visible,:hover),.padMo
 .railRide :is(#outfit,#companions,#placesOpen,#open,#targetText,#rack,#stats,#hint,#bearing,#reticle,#packStatus){display:none!important}
 #passage{--signal:#82eee0;position:absolute;top:19px;left:50%;transform:translateX(-50%);width:min(364px,88vw);border-radius:5px;padding:11px 16px 14px;color:white;background:linear-gradient(108deg,#061b30f7,#061429de);box-shadow:0 3px 15px #07172338;border:1px solid #baddeb4a;overflow:hidden;text-shadow:0 1px 3px #06162c}
 #passage.sun{--signal:#ffc476}
+#tramPosture{color:#bafff2;border-color:#87e8d885;background:#06242bd9}
+#tramPosture[hidden]{display:none}
+@media(min-width:911px) and (max-width:1030px){#tramPosture{padding:0 7px;gap:6px}}
 #lineName{display:block;font:600 10px 'Segoe UI',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--signal);margin-bottom:4px}
 #lineStop{font:19px Georgia,serif}
 #lineSpeed{float:right;font-size:12px;color:#dcecff;margin-top:5px;font-variant-numeric:tabular-nums}
 #lineProgress{position:absolute;height:3px;inset:auto 0 0;background:var(--signal);transform-origin:left;box-shadow:0 0 7px var(--signal)}
+#tourCard:not([hidden]){display:flex;align-items:center;gap:12px;position:absolute;left:2.1vw;bottom:80px;width:min(320px,30vw);padding:12px 14px;background:linear-gradient(114deg,#07172df7,#0b2237df);border:1px solid #b0fffa44;border-left:3px solid #7ce5db;border-radius:5px;color:#fff1d8}
+#tourCard div{flex:1}
+#tourCard small{display:block;color:#89eee1;font:600 10px 'Segoe UI',sans-serif;letter-spacing:.18em;text-transform:uppercase}
+#tourName{display:block;margin:4px 0;font:21px Georgia,serif}
+#tourCaption{display:block;color:#deebf8;font:13px/1.35 'Segoe UI',sans-serif}
+#tourCard button{border:1px solid #a2dfed66;border-radius:4px;background:#19405b88;color:#d3fffa;font:24px Georgia;width:35px;height:42px}
+#tourCard button:hover,#tourCard button:focus-visible{background:#277075}
 .railRide #interact{bottom:4%}
+.railRide #alternate{bottom:calc(4% + 52px)}
 .railRide #report{top:max(104px,15%)}
 @media(max-width:910px){.railRide #report{top:156px}}
-@media(max-width:910px){.railRide #passage{top:78px}.railRide #interact{bottom:65px}}
+@media(max-width:910px){.railRide #passage{top:78px}.railRide #interact{bottom:65px}.railRide #alternate{bottom:118px}}
 @media(max-width:510px){.railRide #interact{white-space:normal;min-width:76%}#lineStop{font-size:16px}}
+@media(max-width:910px){
+  #tourCard:not([hidden]){top:151px;left:50%;bottom:auto;transform:translateX(-50%);width:min(364px,88vw);padding:7px 11px}
+  #tourName{font-size:17px}
+  .railRide:has(#tourCard:not([hidden])) #report{top:242px}
+}
+@media(max-height:540px){
+  .railRide:has(#tourCard:not([hidden])) #passage{top:65px;left:2%;transform:none;width:44vw}
+  #tourCard:not([hidden]){top:65px;left:auto;right:2%;bottom:auto;transform:none;width:44vw;padding:6px 9px}
+  #tourCard small{display:none}
+  .railRide:has(#tourCard:not([hidden])) :is(#alternate,#interact){bottom:9px;min-width:0;max-width:46vw;white-space:normal;left:74%}
+  .railRide:has(#tourCard:not([hidden])) #alternate{left:26%}
+  .railRide:has(#tourCard:not([hidden])) :is(#interact small,#identity,#readout){display:none}
+}
 </style><style>
 :is(#interact,#alternate){display:flex;align-items:center;gap:11px;position:absolute;bottom:7.6%;left:50%;translate:-50% 0;
   padding:9px 15px 9px 10px;border:1px solid #eac68780;background:linear-gradient(105deg,#10223aed,#091323e8);
@@ -443,12 +467,19 @@ body:has(dialog[open]) #touchHud,.edit #touchHud{display:none!important}
 <p class="contact">markup.ux@gmail.com</p>
 </section></div>
 <div id="hud">
-<div id="passage" hidden><span id="lineName"></span><span id="lineSpeed"></span><span id="lineStop"></span><div id="lineProgress"></div></div>
+<div id="passage" hidden><span id="lineName"></span><span id="lineSpeed"></span><span id="lineStop"></span>
+<div id="lineProgress"></div></div>
+<aside id="tourCard" hidden aria-label="Tideway tour">
+<div role="status"><small>Tideway · Tour</small><strong id="tourName"></strong><span id="tourCaption"></span></div>
+<button id="tourPrev" aria-label="Previous Zord" title="Previous Zord (←)">‹</button>
+<button id="tourNext" aria-label="Next Zord" title="Next Zord (→)">›</button>
+</aside>
 <header><svg class="sigil" viewBox="0 0 52 62"><path stroke-width="1" d="M26 2L50 16V46L26 60 2 46V16Z M26 7L46 19V44L26 55 6 44V19Z"/><path d="M16 16C16 28 36 35 36 46 M36 16C36 28 16 35 16 46 M20 22H32 M20 40H32 M17 45H35 M17 17H35"/><circle cx="26" cy="31" r="3" fill="currentColor"/></svg>
 <div><p class="micro">T H E &nbsp; W A T C H F U L</p><h1 id="zone">The Celestial Gate</h1></div>
 <button class="nav" id="companions"><kbd id="packKey">V</kbd>Companions</button>
 <button class="nav" id="placesOpen"><kbd id="mapKey">M</kbd>World map</button>
 <button class="nav" id="open"><kbd id="bookKey">B</kbd>Abilities</button>
+<button class="nav" id="tramPosture" hidden><kbd class="keysOnly">F</kbd><kbd class="padOnly" data-pad="west"></kbd><span id="postureLabel">Stand up</span></button>
 <button class="nav" id="supportOpen">Support</button>
 <button class="nav" id="help" aria-label="Controls">?</button></header>
 <div id="targetText"></div><div id="reticle"></div><div id="report"></div>
@@ -582,7 +613,7 @@ body:has(dialog[open]) #touchHud,.edit #touchHud{display:none!important}
 <button id="skyCycle" type="button" title="Cycle through Auto, Noon, Sunset, Midnight and Dawn"><span>Time of day</span><kbd class="keysOnly">Y</kbd><span id="skyMode" aria-live="polite">Auto</span><span aria-hidden="true">›</span></button>
 <button id="graphics" type="button" title="Auto matches this computer and only steps down if frames still slip. L cycles Quiet, Balanced, Full, and Auto."><span>Graphics</span><kbd class="keysOnly">L</kbd><span id="profileName" aria-live="polite">Auto</span><span aria-hidden="true">›</span></button>
 <p id="touchHelp">Drag the left stick to move and the world to look. Pinch to zoom. Pull the stick back to stop auto-run. On the harbor line, steer to surf by hand. Down and Up appear while flying.</p>
-<p id="guideRoute">Take Tideway from map 20 or Sunfall from 21. Board with G, ○ or B. Use it again to request the next stop. P or a right stick click switches views.<br>Sunfall has steep drops and inversions. For reverse launches and extra seat flips, board in Thrill mode with J, R1 + ○ or RB + B. Take Tideway for a gentler trip.<br>Both stop at the Zord platforms at map destinations 11 and 12. Board from a lit pad, walk to a chair and sit to pilot. Land and stand up, then step away from the chairs to exit. Press the same button to cancel the exit or reboard within 15 seconds.</p>
+<p id="guideRoute">Take Tideway from map 20 or Sunfall from 21. Board with G, ○ or B. Use it again to request the next stop. P or a right stick click switches views.<br>On Tideway, press F, □ or X to move between your seat and the standing bay at the front of the car.<br>Board Tideway in Tour mode with J, R1 + ○ or RB + B for scenic views and individual Zord spotlights. Use the same command to browse Zords or resume the tour. Switch machines with ← / →, the D-pad or the on-screen arrows.<br>Sunfall has steep drops and inversions. For reverse launches and extra seat flips, board in Thrill mode with J, R1 + ○ or RB + B. Take Tideway for a gentler trip.<br>Both stop at the Zord platforms at map destinations 11 and 12. Board from a lit pad, walk to a chair and sit to pilot. Land and stand up, then step away from the chairs to exit. Press the same button to cancel the exit or reboard within 15 seconds.</p>
 <table id="bindings"><thead><tr><th>Action</th><th>Keyboard</th><th>Controller</th></tr></thead><tbody>
 <tr><td>Move and look</td><td>WASD · Drag</td><td>Left · Right stick</td></tr>
 <tr><td>Auto-run · Cancel</td><td>X · S or move back</td><td><b data-pad="lb"></b> · Pull the left stick back</td></tr>
@@ -666,5 +697,5 @@ THE SOFTWARE.
  -->
 <script type="application/json" id="hero">[{"src":"/assets/kaden.8ffef86736dea28ac52995f649e05c1196ad7387fda6d278e1703b5ac5f39f65.bin","size":4194304,"integrity":"sha256-j/74ZzbeoorFKZX2SeBcEZatc4f9ptJ44XA7WsXzn2U="},{"src":"/assets/kaden.69f8fdd61210bc7e4fc608119db56801eccaa2a3864f9b19ad976a98ce02ca71.bin","size":4194304,"integrity":"sha256-afj91hIQvH5PxggRnbVoAezKoqOGT5sZrZdqmM4CynE="},{"src":"/assets/kaden.f567cb8a33db81ed8e26c6d63051d30fa161020dcecfea8922b0abb3f8399d01.bin","size":4194304,"integrity":"sha256-9WfLijPbge2OJsbWMFHTD6FhAg3Oz+qJIrCrs/g5nQE="},{"src":"/assets/kaden.4e28d77595433e7419c2a47e956c5fcd342ae8ae70e418739026f02c1251f04d.bin","size":4194304,"integrity":"sha256-TijXdZVDPnQZwqR+lWxfzTQq6K5w5BhzkCbwLBJR8E0="},{"src":"/assets/kaden.be04bbc357fc82759cee7fcb1755b0505b821b5801a8f8f2c3df5de7f51aa200.bin","size":4194304,"integrity":"sha256-vgS7w1f8gnWc7n/LF1WwUFuCG1gBqPjyw99d5/UaogA="},{"src":"/assets/kaden.0edd44031b5672a409b97f4056737b33037eeceaba62edff3ff7ee88bcddbc23.bin","size":4194304,"integrity":"sha256-Dt1EAxtWcqQJuX9AVnN7MwN+7Oq6Yu3/P/fuiLzdvCM="},{"src":"/assets/kaden.63b8ee8ae8006bbc7fbefed80812690e6c9e508f2866cce11f890ff6ee18b101.bin","size":1104195,"integrity":"sha256-Y7juiugAa7x/vv7YCBJpDmyeUI8oZszhH4kP9u4YsQE="}]</script>
 
-<script defer src="/assets/game.3fabf8330af0748593596ef592519441d5430518607d9f1753e5974f99faa96a.js" integrity="sha256-P6v4MwrwdIWTWW71klGUQdVDBRhgfZ8XU+WXT5n6qWo="></script>
+<script defer src="/assets/game.79272a53d325ed45830f86814585ebf7bed2eb5321677256acf4820ed5b304e9.js" integrity="sha256-eScqU9Ml7UWDD4aBRYXr977S61MhZ3JWrPSCDtWzBOk="></script>
 </body></html>
