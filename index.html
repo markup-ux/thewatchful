@@ -456,6 +456,24 @@ body:has(dialog[open]) #touchHud,.edit #touchHud{display:none!important}
 @media(max-width:660px){#heroRow{gap:1px}#identity #switchHero{font-size:12px}}
 </style><style>
 #powerHint{gap:17px!important}#powerHint:empty{display:none}#powerHint strong{font-weight:600}#powerHint kbd{margin-right:3px}#abilities .signature{border-color:color-mix(in srgb,var(--tint) 50%,transparent);color:var(--tint)}.slot.signature .glyph{background:radial-gradient(circle,color-mix(in srgb,var(--tint) 22%,#112539),#081420 80%)}
+
+/* At 94% the game moves the progress bar from the intro to the end of the HUD.
+   Keep the whole loading message above whichever controls are visible. */
+#hud > #textures{
+  --clearance:86px;
+  bottom:max(var(--clearance),var(--loading-fallback,120px));
+}
+.touchMode #hud > #textures{--clearance:196px}
+@media(min-width:851px) and (max-width:1000px){#hud{--loading-fallback:242px}}
+@media(max-width:930px){.practice #hud{--loading-fallback:200px}}
+@supports (bottom:anchor(top)){
+  #hud > :is(#hint,#fieldLabel,#rack){anchor-name:--controls}
+  #hud > #interact{anchor-name:--action}
+  #hud > #alternate{anchor-name:--secondary}
+  #hud > #textures{
+    bottom:max(var(--clearance),16px + max(anchor(--controls top,0px),anchor(--action top,0px),anchor(--secondary top,0px)));
+  }
+}
 </style>
 </head><body>
 <svg style="display:none"><symbol id="seal" viewBox="0 0 60 60">
