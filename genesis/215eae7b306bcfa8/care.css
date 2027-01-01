@@ -1,0 +1,166 @@
+/* Genesis uses the same HUD and wide controls in Play and the companion. */
+body.g-companion{margin:0;overflow:hidden;background:#0c243c;color:#fff5e4;user-select:none}
+.g-companion>.g-sky{position:fixed;inset:0;background:radial-gradient(ellipse at 53% 37%,#f4d395 0,#b78285 14%,transparent 46%),linear-gradient(#071c39,#42598b 35%,#d58481 50%,#38546c 68%,#091931 87%)}
+.g-companion canvas{position:fixed;inset:0;pointer-events:none}
+#g-fallback{position:fixed;top:48%;width:100%;text-align:center;font:17px Georgia,serif}
+body.g-tending #hud{display:none}
+#g-enter,#g-care{
+ --chalk:#fff6dc;--leaf:#aeebdb;--sun:#f7d793;--dim:#c7d6db;--blue:#9de9fa;
+ --hair:#d6bb8066;--shade:#081827f5;--sky:#d9b7ff;--reed:#ffce75;
+ font:500 15px/1.4 'Segoe UI',system-ui,sans-serif;color:var(--chalk);box-sizing:border-box;letter-spacing:.01em
+}
+/* Host account window, shared by the full game and the mobile companion. */
+#g-pass{background:radial-gradient(ellipse at top right,#1e434d,transparent 66%),#081b29;
+ color:#fcf5e7;padding:0;border:1px solid #c9ac71a8;border-radius:10px;box-shadow:0 15px 90px #00101dcc;
+ width:min(92vw,430px);max-height:92dvh;overflow:auto;user-select:text;text-align:left;margin:auto;inset:0;letter-spacing:normal;
+ font:15px/1.45 'Segoe UI',system-ui,sans-serif}
+#g-pass:not([open]){display:none}
+#g-pass[open]{display:block}
+#g-pass::backdrop{background:#000d19c9;backdrop-filter:blur(6px)}
+#g-pass form{padding:clamp(18px,4vw,30px);display:grid;gap:10px}
+#g-pass header{display:flex;align-items:center;justify-content:space-between;position:static;font:700 11px 'Segoe UI',sans-serif;text-transform:uppercase;letter-spacing:.16em;color:#ffe1a4}
+#g-pass h2{margin:0;font:normal 31px/1.15 Georgia,serif;color:inherit}
+#g-pass p{margin:0 0 7px;color:#d3e3e3}
+#g-pass label{display:grid;gap:6px}
+#g-pass small,#g-pass [data-return]{font-size:13px;color:#bacfd1}
+#g-pass input,#g-pass button{box-sizing:border-box;display:block;margin:0;min-height:42px;width:100%;background:#081524;box-shadow:none;filter:none;color:inherit;
+ font:inherit;letter-spacing:normal;border-radius:5px;border:1px solid #c4b89788;padding:9px}
+#g-pass button{cursor:pointer;text-align:center;background:transparent;border-color:transparent;color:#a6efdc}
+#g-pass input{user-select:text;font-size:16px}
+#g-pass [data-dismiss]{padding:0;width:36px;height:36px;min-height:36px;font:26px Georgia}
+#g-pass button[type=submit]{background:#235052;border:1px solid #9fd5be;color:#ffefd2}
+#g-pass [role=alert]{color:#ffda91}
+#g-pass button:hover,#g-pass :focus-visible{outline:2px solid #9de0ca;outline-offset:1px}
+@media(max-width:730px){#g-care .g-bar:has(.g-login) .g-online{display:none}#g-care .g-login{margin-left:auto;padding-inline:8px}}
+#g-care *,#g-care *:before,#g-care *:after{box-sizing:border-box}
+#g-care [hidden],#g-care[hidden]{display:none!important}
+#g-care button,#g-enter{appearance:none;cursor:pointer;font:inherit;color:inherit;display:flex;align-items:center;justify-content:center;gap:.56em;
+ padding:0 14px;height:44px;border-radius:7px;border:1px solid var(--hair);background:linear-gradient(165deg,#183348f7,#081727f5);
+ box-shadow:0 3px 15px #03091d40,inset 0 0 0 2px #04142788;white-space:nowrap;touch-action:manipulation;
+ transition:color .18s,border-color .18s,box-shadow .18s;filter:none}
+#g-care button:focus-visible,#g-enter:focus-visible{outline:2px solid var(--leaf);outline-offset:3px}
+#g-care button:enabled:hover,#g-enter:hover{border-color:var(--sun);color:#fff;box-shadow:inset 0 0 15px #effff82b,0 0 14px #fff3bc33;filter:none}
+#g-care button:enabled:active{transform:translateY(2px)}
+#g-care button:disabled{cursor:default;box-shadow:none;color:#97a5b7;background:#07132199;border-color:#404f6199}
+#g-care svg,#g-enter svg{width:24px;height:24px;display:block;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#g-enter{position:absolute;left:2.25vw;top:92px;color:var(--sun);height:42px;font-size:14px;font-weight:600;pointer-events:auto}
+#hud:has(#tuning:not([hidden]):not(.invisible)) #g-enter{top:186px}
+#g-care{position:fixed;inset:0;z-index:16;display:flex;flex-direction:column;align-items:center;
+ padding:max(20px,env(safe-area-inset-top)) max(28px,env(safe-area-inset-right)) max(26px,env(safe-area-inset-bottom)) max(28px,env(safe-area-inset-left));isolation:isolate;outline:none;user-select:none;
+ background:linear-gradient(#041021fa 0%,#041122b0 13%,#06122100 33%,transparent 63%,#060f207d 80%,#030d1bf2 100%)}
+#g-care:before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:radial-gradient(ellipse 47% 26% at 50% 11%,#041121d1 5%,transparent 94%)}
+#g-care.g-storm{box-shadow:inset 0 0 130px #d874246b}
+#g-care.g-storm.g-flood{box-shadow:inset 0 0 140px #5bcdf963}
+.g-bar,.g-brand,.g-online,.g-name,.g-pair,.g-base,.g-meals,.g-jtop,.g-lineage{display:flex;align-items:center}
+.g-bar{width:100%;gap:12px;pointer-events:none}
+.g-bar>*{pointer-events:auto}
+.g-brand{gap:11px;font:normal 31px/1.1 Georgia,serif;letter-spacing:.025em}
+.g-brand small,.g-season,.g-meals>span:first-child,.g-meals>span:last-child{font:650 11px/1.45 'Segoe UI',sans-serif;letter-spacing:.21em;text-transform:uppercase;color:var(--sun)}
+.g-brand small{display:block;font-size:10px;letter-spacing:.24em}
+#g-care .g-brand svg{height:49px;width:49px;color:var(--sun);stroke-width:1.05}
+.g-online{gap:8px;font-size:14px;margin-left:auto;margin-right:9px;color:var(--leaf)}
+#g-care .g-bar button{font-size:14px;color:var(--sun)}
+#g-care .g-leave,#g-care .g-jtop button{width:44px;padding:0}
+.g-goal{position:absolute;top:max(env(safe-area-inset-top),4vh);text-align:center;text-shadow:0 2px 6px #030d17,0 2px 14px #030d17;width:min(520px,100vw - 700px);pointer-events:none}
+.g-season{display:flex;align-items:center;justify-content:center;gap:14px}
+.g-season:before,.g-season:after{content:"";height:1px;width:45px;background:linear-gradient(90deg,transparent,var(--sun))}
+.g-season:after{transform:rotate(180deg)}
+#g-care .g-goal h2{margin:5px 0 6px;font:normal clamp(23px,2.26vw,36px)/1.14 Georgia,serif;color:var(--chalk)}
+.g-task{font-size:15px;line-height:1.4;color:#f2f6f8;max-width:455px;margin:auto;text-wrap:balance}
+.g-base{margin-top:auto;width:min(845px,100%);flex-direction:column;gap:13px}
+.g-msg,.g-meals{border:1px solid var(--hair);border-radius:30px;background:#051629ed;padding:7px 20px;box-shadow:0 2px 14px #06102267;font-size:14px;text-align:center}
+.g-meals{gap:8px;padding:8px 19px}
+#g-care .g-meals svg{width:18px;height:18px}
+.g-meals>span:first-child{margin-right:6px;letter-spacing:.14em}
+.g-meals>span:last-child{margin-left:6px;letter-spacing:.12em;color:var(--chalk)}
+.g-sky,.g-reed,.g-water{--tint:var(--sky)}
+.g-reed{--tint:var(--reed)}.g-water{--tint:var(--blue)}
+.g-meals .g-empty{color:#b6c3c9}
+#g-care .g-meals span:not(.g-empty) svg{color:var(--tint);fill:var(--tint)}
+.g-board{display:grid;grid-template-columns:1fr .76fr 1fr;width:100%;
+ border:1px solid #ebcd8dbb;box-shadow:0 6px 22px #020a12a0,inset 0 0 0 3px #091528,inset 0 0 0 4px #c5affb19;
+ border-radius:13px;padding:16px 0 18px;background:linear-gradient(100deg,#161b36f7,#0b2334fa,#091725fa 66%,#241e24f7)}
+.g-bed{padding:0 21px}
+.g-bed+.g-bed{border-left:1px solid var(--hair)}
+.g-name{color:var(--tint);font:normal 20px Georgia,serif;gap:9px;margin:0 2px 12px}
+#g-care .g-name svg{width:28px;height:28px;stroke-width:1.55}
+.g-name span{display:flex;gap:8px;margin-left:auto;padding:0 3px}
+.g-name i{display:block;width:10px;height:10px;transform:rotate(45deg);border:1px solid var(--tint);opacity:.7}
+.g-name .filled{opacity:1;background:var(--tint);box-shadow:0 0 10px var(--tint);border-color:#fff8db}
+.g-pair{gap:9px}
+#g-care .g-bed button{width:100%;padding:0 6px;gap:7px;font-size:15px;font-weight:600}
+#g-care .g-bed button:enabled{border-color:var(--tint);color:var(--chalk);box-shadow:inset 0 0 21px color-mix(in srgb,var(--tint) 9%,transparent)}
+#g-care .g-bed button:enabled:hover{box-shadow:inset 0 0 18px #b4d9d74f}
+#g-care .g-water button:enabled,#g-care .g-next{color:#031c2a;background:linear-gradient(#bdf7f3,#7ad4d9);box-shadow:inset 0 0 0 2px #2654614d,0 0 16px #82ebfe2b}
+#g-care .g-water button:enabled:hover{background:#cafaff}
+#g-care kbd,#g-enter kbd{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:19px;font:600 11px 'Segoe UI',sans-serif;padding:0 4px;color:inherit;border:1px solid currentColor;border-radius:4px;opacity:.72;background:transparent}
+#g-care button small{font-size:12px;display:flex;gap:1px;align-items:center;color:var(--blue)}
+#g-care button small svg{width:14px;height:16px}
+#g-care button:disabled small{color:inherit}
+#g-care .g-next{font:19px Georgia,serif;color:#201703;background:linear-gradient(#fff3ba,#eab260);height:52px;min-width:230px}
+#g-care .g-next:enabled:hover{color:#201703;filter:brightness(1.1)}
+.g-journal{position:absolute;inset:0;display:grid;place-items:center;padding:16px;background:#010b18bb;backdrop-filter:blur(7px)}
+.g-pages{background:linear-gradient(145deg,#172c43,#071527 65%);border:1px solid var(--hair);width:min(490px,100%);max-height:min(740px,91dvh);border-radius:14px;display:flex;flex-direction:column;box-shadow:0 20px 60px #020c1caa}
+.g-jtop{gap:13px;font:25px Georgia,serif;color:var(--sun);padding:14px 22px;border-bottom:1px solid var(--hair)}
+.g-jtop button{margin-left:auto}
+.g-log{padding:0 24px 16px;overflow:auto;line-height:1.55;user-select:text;overscroll-behavior:contain;scrollbar-width:thin}
+.g-log h3{font:22px Georgia,serif;margin:23px 0 11px}
+.g-log p,.g-entry div{font-size:14px;color:#d6e2e8;margin:5px 0 10px}
+.g-log a{color:var(--leaf)}
+.g-lineage,.g-entry{border-top:1px solid #ffffff25;padding:11px 0 4px;gap:10px;align-items:flex-start}
+.g-lineage{color:var(--tint)}
+@media(max-width:1160px){
+ .g-goal{top:78px;width:min(95%,540px)}
+ #g-care{background:linear-gradient(#041120 0%,#041120c7 19%,transparent 37%,transparent 65%,#031025cf)}
+}
+@media(max-width:890px),(pointer:coarse){#g-care kbd,#g-enter kbd{display:none}.g-bed{padding:0 12px}}
+@media(max-width:730px){
+ #g-care{padding: max(12px,env(safe-area-inset-top)) 12px max(16px,env(safe-area-inset-bottom))}
+ .g-brand{font-size:23px;gap:4px}.g-brand small{font-size:8px}.g-bar{gap:6px}
+ #g-care .g-brand svg{width:37px;height:37px}
+ .g-online{font-size:12px;gap:4px;margin-right:3px}
+ #g-care .g-book{width:44px;padding:0}.g-book span{display:none}
+ .g-name{font-size:17px;gap:4px}.g-task{font-size:14px}
+ .g-goal{top:max(76px,10vh)}.g-season{font-size:10px}
+ .g-base{gap:9px}.g-name i{height:8px;width:8px}
+ #g-enter{left:15px;top:70px}
+}
+@media(max-width:650px) and (min-height:481px){
+ .g-board{grid-template-columns:1fr 1fr;gap:10px 0;padding:12px 0}
+ .g-water{grid-column:1 / -1;grid-row:1;display:flex;align-items:center;gap:15px}
+ .g-water .g-name{margin:0;flex:1}
+ #g-care .g-water button{width:47%}
+ .g-sky.g-bed,.g-reed.g-bed{border-top:1px solid var(--hair);padding-top:9px}
+ .g-reed.g-bed{border-left:1px solid var(--hair)}
+ .g-bed{padding:0 9px}
+ #g-care .g-name svg{width:23px;height:23px}
+ .g-pair{gap:6px}
+ .g-name{margin:0 3px 9px}
+ #g-care .g-bed button{gap:3px;font-size:14px}
+ #g-care .g-water{border-left:0}
+}
+@media(max-width:365px){
+ .g-brand small,.g-online svg,#g-care .g-bed:not(.g-water) .g-name svg{display:none}
+ #g-care .g-bed button{font-size:13px;padding:0 2px}
+}
+@media(max-height:640px){
+ #g-care{padding:9px 12px max(10px,env(safe-area-inset-bottom))}
+ .g-base{gap:6px}.g-board{padding:10px 0}.g-name{margin-bottom:5px}
+ .g-goal{top:60px}.g-task{font-size:13px}
+ #g-care .g-goal h2{margin:2px 0;font-size:20px}
+ .g-meals{padding:4px 12px}
+}
+@media(max-height:480px){
+ .g-brand{font-size:20px;gap:5px}.g-brand small,.g-book span,.g-name svg,#g-care kbd{display:none}
+ .g-goal{top:9px;width:49%}.g-season{font-size:9px}
+ .g-bar{gap:6px}
+ #g-care .g-book,#g-care .g-leave{padding:0;width:38px;height:38px}
+ .g-online{gap:3px;margin:0 2px 0 auto;font-size:11px}
+ #g-care .g-brand svg{width:33px;height:33px}
+ .g-base{width:min(690px,100%);gap:4px}
+ .g-bed{padding:0 9px}.g-name{font-size:15px;gap:3px;margin:0 3px 5px}
+ #g-care .g-bed button{height:36px;font-size:14px}
+ .g-board{padding:7px 0}.g-meals{padding:4px 13px}
+ #g-care .g-meals svg{height:13px;width:13px}
+ .g-meals>span:first-child,.g-meals>span:last-child{font-size:9px}
+}

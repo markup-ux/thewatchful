@@ -1,0 +1,13 @@
+#guide #displaySettings{border:1px solid #91bacc45;border-radius:6px;background:#0a1426;padding:11px 12px 0;display:grid;gap:9px}
+#displaySettings #graphics,#displaySettings #resolution{padding:0;margin:0;background:none;border:0}
+#displaySettings #graphics{flex-wrap:wrap;row-gap:5px}
+#displaySettings #graphics>span:first-child{font-weight:600}
+#displaySettings #profileName{background:none;padding:0;min-width:0;text-align:left}
+#displaySettings #resolution{border-radius:0;border-top:1px solid #91bacc39;padding:9px 0}
+#displaySettings .displayPresets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+#displaySettings .displayPresets button{font:600 13px/1.25 "Segoe UI",sans-serif;padding:10px 1px;border:1px solid #91bacc28;border-radius:4px;background:#192c44;color:#dbe8f2;min-height:38px}
+#displaySettings .displayPresets button:hover{border-color:var(--gold)}
+#displaySettings .displayPresets button[aria-pressed=true]{background:var(--gold);color:#112139}
+#displaySettings button:focus-visible{outline:2px solid var(--jade);outline-offset:2px}
+#displayDetail{color:#bed1e1;font-size:13px;line-height:1.4}
+@media(max-width:550px){#displaySettings .displayPresets{grid-template-columns:1fr 1fr}#displaySettings .displayPresets button{min-height:42px}#displaySettings #profileName{max-width:94%}}
